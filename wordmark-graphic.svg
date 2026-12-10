@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 126" role="img" aria-label="The iSEÁNREISER wordmark: a white lowercase i with a red bottom third on a blue square, followed by SEÁNREISER in blue.">
+  <defs>
+    <linearGradient id="iSplit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.666" stop-color="#ffffff"/>
+      <stop offset="0.666" stop-color="#8B1E2D"/>
+      <stop offset="1" stop-color="#8B1E2D"/>
+    </linearGradient>
+  </defs>
+  <!-- Blue box behind the i: Primary Blue #0678BE, padding around the i so it isn't cramped -->
+  <rect x="0" y="11" width="60" height="110" rx="6" fill="#0678BE"/>
+  <!-- The i: white for the top two thirds, Deep Red #8B1E2D for the bottom third -->
+  <text x="30" y="106" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="100" font-weight="700" text-anchor="middle" fill="url(#iSplit)">i</text>
+  <!-- SEÁNREISER in Primary Blue, as now -->
+  <text x="76" y="106" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="100" font-weight="700" fill="#0678BE">SEÁNREISER</text>
+</svg>

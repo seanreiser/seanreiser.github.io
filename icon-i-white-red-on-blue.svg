@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 126" role="img" aria-label="i">
+  <defs>
+    <linearGradient id="iSplit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.666" stop-color="#ffffff"/>
+      <stop offset="0.666" stop-color="#8B1E2D"/>
+      <stop offset="1" stop-color="#8B1E2D"/>
+    </linearGradient>
+  </defs>
+  <!-- Blue box behind the i: Primary Blue #0678BE -->
+  <rect x="33" y="11" width="60" height="110" rx="6" fill="#0678BE"/>
+  <!-- The i: white for the top two thirds, Deep Red #8B1E2D for the bottom third -->
+  <text x="63" y="106" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="100" font-weight="700" text-anchor="middle" fill="url(#iSplit)">i</text>
+</svg>
