@@ -456,7 +456,7 @@ blockquote cite {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: var(--blue-primary);
+  background: var(--red-deep);
   color: #ffffff;
   font-weight: 700;
   font-size: 0.85rem;
@@ -467,7 +467,36 @@ blockquote cite {
 }
 
 .pinned-pill .fa-thumbtack {
-  color: #FFD700;
+  color: #ffffff;
+}
+
+/* Entry type pills — same look as the Pinned pill (Deep Red
+   background, white bold text), no icon. A pinned article shows
+   the Pinned pill and the type pill side by side in a row. */
+
+.entry-pills {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.entry-pills .pinned-pill,
+.entry-pills .type-pill {
+  margin-bottom: 0;
+}
+
+.type-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--red-deep);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
 }
 
 /* Continue reading control */
