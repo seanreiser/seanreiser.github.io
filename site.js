@@ -129,4 +129,52 @@
       });
     });
   });
+
+  /* Share dialog (Bootstrap modal, one shared dialog for all listing entries) */
+
+  var shareModal = document.getElementById("share-modal");
+  var shareModalTitle = document.getElementById("share-modal-title");
+  var shareModalFacebook = document.getElementById("share-modal-facebook");
+  var shareModalX = document.getElementById("share-modal-x");
+  var shareModalBluesky = document.getElementById("share-modal-bluesky");
+  var shareModalThreads = document.getElementById("share-modal-threads");
+  var shareModalEmail = document.getElementById("share-modal-email");
+  var shareModalCopy = document.getElementById("share-modal-copy");
+  var shareModalPermalink = document.getElementById("share-modal-permalink");
+
+  /* Short-post titles start with their date ("December 10, 2026: ...");
+     long-post titles do not. Used only for the modal Copy link label. */
+  function isShortPostTitle(title) {
+    return /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}, \d{4}: /.test(title);
+  }
+
+  var shareButtons = document.querySelectorAll(".btn-share");
+  shareButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var data = button.dataset;
+      var title = data.shareTitle || "";
+      if (shareModalTitle) {
+        shareModalTitle.textContent = "Share " + title;
+      }
+      if (shareModalFacebook) shareModalFacebook.setAttribute("href", data.shareFacebook || "");
+      if (shareModalX) shareModalX.setAttribute("href", data.shareX || "");
+      if (shareModalBluesky) shareModalBluesky.setAttribute("href", data.shareBluesky || "");
+      if (shareModalThreads) shareModalThreads.setAttribute("href", data.shareThreads || "");
+      if (shareModalEmail) shareModalEmail.setAttribute("href", data.shareEmail || "");
+      if (shareModalCopy) {
+        /* The Copy link listener bound at load reads this attribute at click
+           time, so updating it here is all the modal needs. */
+        shareModalCopy.setAttribute("data-copy-link", data.canonical || "");
+        shareModalCopy.setAttribute("aria-label", isShortPostTitle(title) ? "Copy link to this short post" : "Copy link to this article");
+      }
+      if (shareModalPermalink) {
+        shareModalPermalink.setAttribute("href", data.permalink || "");
+      }
+      /* Escape, backdrop click, focus trap and focus return are Bootstrap's
+         job. Guarded so a missing Bootstrap bundle breaks nothing. */
+      if (shareModal && window.bootstrap && window.bootstrap.Modal) {
+        window.bootstrap.Modal.getOrCreateInstance(shareModal).show();
+      }
+    });
+  });
 })();

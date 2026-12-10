@@ -530,6 +530,29 @@ blockquote cite {
   transform: rotate(180deg);
 }
 
+/* Share button (opens the share dialog) — styled to match .btn-continue */
+
+.btn-share {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  color: var(--blue-primary);
+  border: 1px solid var(--blue-primary);
+  border-radius: 0.375rem;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-share:hover {
+  background: var(--blue-primary);
+  color: #ffffff;
+}
+
 .listing-hidden[hidden] {
   display: none;
 }
