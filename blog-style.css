@@ -17,6 +17,8 @@
   - Deep Navy #003E66 — hover and pressed states elsewhere on the page.
   - Light Blue #53B0EB — part of the Drupal palette, but not used
     anywhere on the page.
+  - Pale Blue #E6F2F9 — the pinned listing-entry background (a 10%
+    tint of Primary Blue). Black text on it is well above AA.
 
   Other colours for reference:
   - Deep Red #8B1E2D — the masthead "i" and the email icons (hover #5E1220).
@@ -42,6 +44,7 @@
   --blue-light-navy: #0D7DC1;
   --blue-deep-navy: #003E66;
   --blue-light: #53B0EB; /* in the palette; not used on the page */
+  --blue-pale: #E6F2F9; /* pinned listing-entry background; 10% tint of Primary Blue */
   --red-deep: #8B1E2D;
   --red-deep-hover: #5E1220;
   --text-black: #000000;
@@ -436,6 +439,35 @@ blockquote cite {
 .listing-intro {
   color: var(--text-gray);
   margin-bottom: 1.5rem;
+}
+
+/* Pinned (sticky) listing entries — home page listing only.
+   The builder adds the .pinned class and the .pinned-pill markup
+   (see sticky-posts-note.md) when a post's sticky_until date has
+   not passed. */
+
+.listing-entry.pinned {
+  background: var(--blue-pale);
+  border-radius: 0.375rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.pinned-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--blue-primary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.pinned-pill .fa-thumbtack {
+  color: #FFD700;
 }
 
 /* Continue reading control */
