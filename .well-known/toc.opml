@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>iSEÁNREISER</title>
+  </head>
+  <body>
+    <outline text="2026">
+      <outline text="December">
+        <outline text="December 10, 2026" url="https://seanreiser.github.io/2026/12/10/unemployment-systems.md" />
+        <outline text="December 9, 2026" url="https://seanreiser.github.io/2026/12/09/lorem-ipsum-dolor-sit-amet.md" />
+        <outline text="December 8, 2026" url="https://seanreiser.github.io/2026/12/08/cryptanalysis.md" />
+        <outline text="December 6, 2026" url="https://seanreiser.github.io/2026/12/06/reboot.md" />
+        <outline text="December 5, 2026" url="https://seanreiser.github.io/2026/12/05/crypto-weaknesses.md" />
+        <outline text="December 3, 2026" url="https://seanreiser.github.io/2026/12/03/doordash-breach.md" />
+      </outline>
+    </outline>
+  </body>
+</opml>
