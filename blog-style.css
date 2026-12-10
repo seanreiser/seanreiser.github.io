@@ -469,7 +469,7 @@ blockquote cite {
   transform: rotate(180deg);
 }
 
-.listing-hidden {
+.listing-hidden[hidden] {
   display: none;
 }
 
