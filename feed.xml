@@ -5,8 +5,32 @@
     <link>https://seanreiser.github.io/</link>
     <description>~ is where the &lt;3 is</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 11:44:00 -0500</lastBuildDate>
     <atom:link href="https://seanreiser.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Short post — December 9, 2026: AI limits</title>
+      <link>https://seanreiser.github.io/short-2026-12-09-ai-limits.html</link>
+      <guid isPermaLink="true">https://seanreiser.github.io/short-2026-12-09-ai-limits.html</guid>
+      <pubDate>Wed, 09 Dec 2026 11:44:00 -0500</pubDate>
+      <description>Microsoft's Brad Smith is asking Congress to pass a law in the first half of 2027 limiting the riskiest AI capabilities, with government testing of top models before release.
+
+I'm not sure it would actually change anything. The best open source models are only about three to four months behind the frontier models on general capability, down from around sixteen months back in the GPT-4 era. So even if you put the brakes on the big labs, the same capabilities turn up in open weights a few months later, downloadable by anyone, with no API gate and no government test in the way.
+
+Regulating the frontier labs doesn't contain the capability. It just moves where it comes from. Am I missing something, or is this mostly theater?
+
+https://www.theneuron.ai/newsletter/microsoft-wants-ai-limits-in-law/</description>
+    </item>
+    <item>
+      <title>Short post — December 9, 2026: Dwarf planet</title>
+      <link>https://seanreiser.github.io/short-2026-12-09-dwarf-planet.html</link>
+      <guid isPermaLink="true">https://seanreiser.github.io/short-2026-12-09-dwarf-planet.html</guid>
+      <pubDate>Wed, 09 Dec 2026 11:33:00 -0500</pubDate>
+      <description>Here's a cool one. A PhD student at the University of Toronto asked Claude to find Planet Nine, the hypothetical planet astronomers have been hunting for years. It didn't find Planet Nine. Instead, in under five hours, it found a possible dwarf planet hiding in old NASA telescope images, an object astronomers had missed. A team at MIT had independently found the same object, and a photo from the Subaru Telescope in Hawaii confirmed it was exactly where the calculated orbit said it would be.
+
+What I like about this is what it says about AI as a tool. Claude wrote the search software, figured out where to look, and tested 25,000 possible paths across the sky. But it didn't replace the astronomers. They checked it, confirmed it with independent observations, and worked together to pin down the orbit. The next discovery might not need a bigger telescope. It might just need a better way of looking at what our telescopes have already seen.
+
+https://www.theneuron.ai/news/claude-dwarf-planet-candidate-nasa-telescope-images/</description>
+    </item>
     <item>
       <title>Reboot</title>
       <link>https://seanreiser.github.io/reboot.html</link>
