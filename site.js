@@ -70,6 +70,16 @@
       var expanded = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!expanded));
       target.hidden = expanded;
+      if (!expanded) {
+        /* Expanding only: move focus to the first (second overall)
+           paragraph, so VoiceOver reads from there. Collapsing leaves
+           focus on the button, as before. Guarded: nothing breaks if
+           the paragraph is missing. */
+        var firstParagraph = target.querySelector("p");
+        if (firstParagraph) {
+          firstParagraph.focus();
+        }
+      }
       var label = toggle.querySelector(".btn-continue-label");
       if (label) {
         label.textContent = expanded ? "Continue reading" : "Show less";

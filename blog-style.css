@@ -585,6 +585,30 @@ blockquote cite {
   color: #ffffff;
 }
 
+/* Share dialog close button — Font Awesome solid circle-X in Deep Red,
+   replacing Bootstrap's .btn-close black X. Scoped to the share modal
+   only; Bootstrap's .btn-close is not restyled anywhere else. The
+   button is 44x44px so the touch target stays at least 44px. */
+
+#share-modal .modal-close {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#share-modal .modal-close .fa-circle-xmark {
+  color: var(--red-deep);
+  font-size: 1.5rem;
+}
+
 /* Share sections */
 
 .share-box h2,
