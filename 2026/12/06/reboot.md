@@ -6,6 +6,10 @@ urlPrev: /2026/12/05/crypto-weaknesses.md
 urlNext: /2026/12/08/cryptanalysis.md
 ---
 
+# Reboot
+
+December 6, 2026
+
 After a little over two years away, I'm bringing my blog back. I shut it down when I started losing my sight. As my sight was going, keeping up with a website and a server just felt out of reach, so I let it go for a while. I didn't lose my sight all at once. It went gradually over the last two and a half years.
 
 The last two years have been about learning how to do things in a new way. Learning how to maneuver and exist in the world. Learning how to cut a carrot with a knife. Learning how to control my technology without sight. I'm still learning, and I'm still figuring things out. But I've gotten to a place where I can bring the site back and keep it going. I'm using AI to help post and manage the content here, not to write it. That help makes keeping it going a lot more doable. It will be a lot like it was before, technology posts and personal posts. This isn't going to be a blindness blog, exactly. But blindness is part of my life now, like anything else, so it will naturally come up.

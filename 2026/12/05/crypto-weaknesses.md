@@ -5,6 +5,8 @@ urlPrev: /2026/12/03/doordash-breach.md
 urlNext: /2026/12/06/reboot.md
 ---
 
+# December 5, 2026
+
 OpenAI and Anthropic confirmed today that they found weaknesses in some of the cryptography the internet relies on, and the U.S. government is telling everyone to move to post-quantum cryptography faster. The companies said the weaknesses are in the underlying mathematics and have always existed. Things aren't any worse today than they were yesterday. The flaws were there yesterday too.
 
 And again, AI didn't create this. AI just gives you faster tools to find what's already there. Same as the DoorDash breach the other day. The hole was already in the wall. The AI just found it faster.

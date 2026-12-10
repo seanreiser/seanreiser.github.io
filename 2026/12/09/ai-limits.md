@@ -5,6 +5,8 @@ urlPrev: /2026/12/09/dwarf-planet.md
 urlNext: /2026/12/09/lorem-ipsum-dolor-sit-amet.md
 ---
 
+# December 9, 2026
+
 Microsoft's Brad Smith is asking Congress to pass a law in the first half of 2027 limiting the riskiest AI capabilities, with government testing of top models before release.
 
 I'm not sure it would actually change anything. The best open source models are only about three to four months behind the frontier models on general capability, down from around sixteen months back in the GPT-4 era. So even if you put the brakes on the big labs, the same capabilities turn up in open weights a few months later, downloadable by anyone, with no API gate and no government test in the way.
