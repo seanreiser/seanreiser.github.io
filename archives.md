@@ -5,7 +5,7 @@ author: Seán Reiser
 
 # Archives
 
-- [December 2026](archives/2026-12.md) — 8 posts
+- [December 2026](archives/2026-12.md) — 9 posts
 
 ---
 
