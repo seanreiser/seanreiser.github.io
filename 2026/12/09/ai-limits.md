@@ -2,7 +2,7 @@
 author: Seán Reiser
 pubDate: Wed, 09 Dec 2026 11:44:00 -0500
 urlPrev: /2026/12/09/dwarf-planet.md
-urlNext: /2026/12/09/lorem-ipsum-dolor-sit-amet.md
+urlNext: /2026/12/10/unemployment-systems.md
 ---
 
 # December 9, 2026
@@ -17,7 +17,7 @@ https://www.theneuron.ai/newsletter/microsoft-wants-ai-limits-in-law/
 
 ---
 
-[Subscribe via RSS](https://seanreiser.com/index-md.xml)
+[Subscribe to an RSS feed of Markdown posts](https://seanreiser.com/index-md.xml)
 
 [Facebook](https://www.facebook.com/seanreiser) · [X](https://x.com/seanreiser) · [Threads](https://www.threads.net/@seanreiser) · [Email](mailto:blog@seanreiser.com)
 

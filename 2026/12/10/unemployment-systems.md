@@ -1,7 +1,7 @@
 ---
 author: Seán Reiser
 pubDate: Wed, 10 Dec 2026 11:15:00 -0500
-urlPrev: /2026/12/09/lorem-ipsum-dolor-sit-amet.md
+urlPrev: /2026/12/09/ai-limits.md
 urlNext: /2026/12/10/character-ai.md
 ---
 
@@ -13,7 +13,7 @@ https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk?cid=extern
 
 ---
 
-[Subscribe via RSS](https://seanreiser.com/index-md.xml)
+[Subscribe to an RSS feed of Markdown posts](https://seanreiser.com/index-md.xml)
 
 [Facebook](https://www.facebook.com/seanreiser) · [X](https://x.com/seanreiser) · [Threads](https://www.threads.net/@seanreiser) · [Email](mailto:blog@seanreiser.com)
 

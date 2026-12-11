@@ -478,8 +478,10 @@ blockquote cite {
 }
 
 /* Entry type pills — same look as the Pinned pill (Deep Red
-   background, white bold text), no icon. A pinned article shows
-   the Pinned pill and the type pill side by side in a row. */
+   background, white bold text), with a small icon: a pen on the
+   Article pill, a sticky note on the Note pill. Icons are
+   decorative (aria-hidden). A pinned article shows the Pinned
+   pill and the type pill side by side in a row. */
 
 .entry-pills {
   display: flex;
@@ -496,6 +498,7 @@ blockquote cite {
 .type-pill {
   display: inline-flex;
   align-items: center;
+  gap: 0.4rem;
   background: var(--red-deep);
   color: #ffffff;
   font-weight: 700;
@@ -732,13 +735,15 @@ blockquote cite {
   color: var(--text-gray);
 }
 
-.recent-list {
+.recent-list,
+.archives-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.recent-list li {
+.recent-list li,
+.archives-list li {
   margin-bottom: 0.5rem;
 }
 

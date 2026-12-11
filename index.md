@@ -1,8 +1,18 @@
 # [iSEÁNREISER](index.md)
 
-[Home](index.md) | [Contact](contact.md) | [About](about.md)
+[Home](index.md) | [Contact](contact.md) | [About](about.md) | [Archives](archives.md)
 
 ## Recent posts
+
+## December 10, 2026
+
+If you're a writer and you're using this, you better hope the person reading your work isn't visually impaired.
+
+Sans AI looks like ordinary Courier to a sighted reader, but underneath it scrambles the characters so AI scrapers get nonsense instead of your words. What the article admits is that it does the same thing to a screen reader. The designers say protected text is inaccessible to readers with impaired sight, so a tool meant to keep your writing out of AI training data also locks blind readers out.
+
+https://architecturedigest.net/sans-ai-font-designed-to-read-as-complete-nonsense-for-machine-learning
+
+---
 
 ## December 10, 2026
 
@@ -25,20 +35,6 @@ https://www.schneier.com/blog/archives/2026/12/character-ai-wants-to-sell-its-pe
 I don't know if any of my friends are on unemployment or if they're in the states affected, but this might be worth a look. Attacks described as AI-driven have hit unemployment insurance systems in at least 17 states since last Friday, forcing at least seven states to take their claims portals offline. The Labor Department has opened a criminal investigation. They were spotted through a spike in claims filed in the names of deceased people, and odd changes to claimants' email and banking details.
 
 https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk?cid=external-feeds_iluminar_meta
-
----
-
-## Lorem Ipsum Dolor Sit Amet
-
-December 9, 2026
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-
-Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.
-
-At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus.
-
-Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.
 
 ---
 
@@ -104,7 +100,7 @@ https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-ca
 
 ---
 
-[Subscribe via RSS](https://seanreiser.com/index-md.xml)
+[Subscribe to an RSS feed of Markdown posts](https://seanreiser.com/index-md.xml)
 
 [Facebook](https://www.facebook.com/seanreiser) · [X](https://x.com/seanreiser) · [Threads](https://www.threads.net/@seanreiser) · [Email](mailto:blog@seanreiser.com)
 

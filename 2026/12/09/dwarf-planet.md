@@ -15,7 +15,7 @@ https://www.theneuron.ai/news/claude-dwarf-planet-candidate-nasa-telescope-image
 
 ---
 
-[Subscribe via RSS](https://seanreiser.com/index-md.xml)
+[Subscribe to an RSS feed of Markdown posts](https://seanreiser.com/index-md.xml)
 
 [Facebook](https://www.facebook.com/seanreiser) · [X](https://x.com/seanreiser) · [Threads](https://www.threads.net/@seanreiser) · [Email](mailto:blog@seanreiser.com)
 

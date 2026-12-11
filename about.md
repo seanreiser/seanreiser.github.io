@@ -11,7 +11,7 @@ This is a personal blog, written by voice. Seán composes posts by speaking them
 
 ---
 
-[Subscribe via RSS](https://seanreiser.com/index-md.xml)
+[Subscribe to an RSS feed of Markdown posts](https://seanreiser.com/index-md.xml)
 
 [Facebook](https://www.facebook.com/seanreiser) · [X](https://x.com/seanreiser) · [Threads](https://www.threads.net/@seanreiser) · [Email](mailto:blog@seanreiser.com)
 

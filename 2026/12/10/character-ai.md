@@ -2,6 +2,7 @@
 author: Seán Reiser
 pubDate: Thu, 10 Dec 2026 19:19:00 -0500
 urlPrev: /2026/12/10/unemployment-systems.md
+urlNext: /2026/12/10/sans-ai.md
 ---
 
 # December 10, 2026
@@ -20,7 +21,7 @@ https://www.schneier.com/blog/archives/2026/12/character-ai-wants-to-sell-its-pe
 
 ---
 
-[Subscribe via RSS](https://seanreiser.com/index-md.xml)
+[Subscribe to an RSS feed of Markdown posts](https://seanreiser.com/index-md.xml)
 
 [Facebook](https://www.facebook.com/seanreiser) · [X](https://x.com/seanreiser) · [Threads](https://www.threads.net/@seanreiser) · [Email](mailto:blog@seanreiser.com)
 
