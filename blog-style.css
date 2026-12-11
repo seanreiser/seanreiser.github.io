@@ -130,6 +130,13 @@ a:hover {
   color: var(--blue-primary);
 }
 
+.wordmark img {
+  height: clamp(2.375rem, 7.5vw, 3.3125rem);
+  width: auto;
+  display: inline-block;
+  vertical-align: middle;
+}
+
 .tagline {
   color: var(--text-gray);
   font-weight: 500;
