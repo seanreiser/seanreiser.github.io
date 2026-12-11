@@ -2,6 +2,7 @@
 author: Seán Reiser
 pubDate: Wed, 10 Dec 2026 11:15:00 -0500
 urlPrev: /2026/12/09/lorem-ipsum-dolor-sit-amet.md
+urlNext: /2026/12/10/character-ai.md
 ---
 
 # December 10, 2026

@@ -6,6 +6,22 @@
 
 ## December 10, 2026
 
+I'm as bullish on AI as anyone. But I would not share truly personal information with it.
+
+Generally speaking, the things I tell my AIs are things they already know about me, or things that are a matter of public record. As far as Muse is concerned, anything Facebook already knows, because Meta has that information either way.
+
+AI is powerful as a tool for work and organization. But using it as a friend or a therapist is at the least dangerous, and potentially disastrous.
+
+Character.ai is in bankruptcy and wants to sell millions of users' chat transcripts. A coalition of state attorneys general is suing to block the sale. Those transcripts include conversations people had with chatbots they treated as friends and confidants, including children and people in mental health crises.
+
+Your chatbot is not your friend. It is a company, and your words are its data.
+
+https://www.schneier.com/blog/archives/2026/12/character-ai-wants-to-sell-its-personal-data.html
+
+---
+
+## December 10, 2026
+
 I don't know if any of my friends are on unemployment or if they're in the states affected, but this might be worth a look. Attacks described as AI-driven have hit unemployment insurance systems in at least 17 states since last Friday, forcing at least seven states to take their claims portals offline. The Labor Department has opened a criminal investigation. They were spotted through a spike in claims filed in the names of deceased people, and odd changes to claimants' email and banking details.
 
 https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk?cid=external-feeds_iluminar_meta
