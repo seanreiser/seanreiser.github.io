@@ -1,0 +1,13 @@
+---
+layout: default
+---
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
+          </ol>
+        </nav>
+        <article class="article-body">
+          <h1>{{ page.heading | default: page.title }}</h1>
+{{ content }}
+        </article>

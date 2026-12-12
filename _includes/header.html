@@ -1,0 +1,33 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="container">
+    <div class="header-rss"><a href="/feed.xml"><i class="fa-solid fa-rss" aria-hidden="true"></i> Subscribe via RSS</a></div>
+    <div class="masthead">
+      <p class="wordmark"><a href="/index.html" aria-label="iSEÁNREISER — home"><img src="/wordmark-graphic.svg" alt="The iSEÁNREISER wordmark: a white lowercase i with a red bottom third on a blue square, followed by SEÁNREISER in blue."></a></p>
+      <p class="tagline">~ is where the &lt;3 is</p>
+    </div>
+  </div>
+  <nav class="menu-bar" aria-label="Main menu">
+    <div class="container">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-panel">Menu</button>
+      <ul>
+        <li><a href="/index.html"{% if page.url == "/" or page.listing_page %} aria-current="page"{% endif %}><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a></li>
+        <li><a href="/about.html"{% if page.url == "/about.html" %} aria-current="page"{% endif %}><i class="fa-solid fa-user-secret" aria-hidden="true"></i> About Seán</a></li>
+        <li><a href="/contact.html"{% if page.url == "/contact.html" %} aria-current="page"{% endif %}><i class="fa-solid fa-id-card" aria-hidden="true"></i> Contact Information</a></li>
+        <li><a href="/archives.html"{% if page.url contains "archives" %} aria-current="page"{% endif %}><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Archives</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<div class="mobile-backdrop" id="mobile-backdrop" hidden></div>
+<nav class="mobile-panel" id="mobile-panel" aria-label="Mobile menu" hidden>
+  <button id="mobile-close" type="button">Close menu</button>
+  <ul>
+    <li><a href="/index.html">Home</a></li>
+    <li><a href="/about.html">About Seán</a></li>
+    <li><a href="/contact.html">Contact Information</a></li>
+    <li><a href="/archives.html">Archives</a></li>
+  </ul>
+  <hr>
+  <a href="/feed.xml">Subscribe via RSS</a>
+</nav>

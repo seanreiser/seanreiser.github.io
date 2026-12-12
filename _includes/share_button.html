@@ -1,0 +1,14 @@
+{%- assign post = include.post -%}
+{%- assign canonical = site.share_base | append: post.url | replace: ".html", "" -%}
+{%- if post.type == "short" -%}
+  {%- assign share_title = post.date | date: "%B %-d, %Y" | append: ": " | append: post.topic -%}
+  {%- assign share_text = post.content | plain_text -%}
+{%- else -%}
+  {%- assign share_title = post.title -%}
+  {%- assign share_text = post.title -%}
+{%- endif -%}
+{%- capture email_body -%}{{ share_text }}
+
+{{ canonical }}{%- endcapture -%}
+{%- assign md_absolute = site.url | append: post.url | replace: ".html", ".md" -%}
+          <button type="button" class="btn-share" aria-label="Share {{ share_title }}" data-share-title="{{ share_title }}" data-share-facebook="https://www.facebook.com/sharer/sharer.php?u={{ canonical | share_encode }}" data-share-x="https://twitter.com/intent/tweet?url={{ canonical | share_encode }}&amp;text={{ share_text | share_encode }}" data-share-bluesky="https://bsky.app/intent/compose?text={{ share_text | append: " " | append: canonical | share_encode }}" data-share-threads="https://www.threads.net/intent/post?text={{ share_text | append: " " | append: canonical | share_encode }}" data-share-email="mailto:?subject={{ post.title | share_encode }}&amp;body={% if post.type == "short" %}{{ email_body | share_encode }}{% else %}{{ canonical | share_encode }}{% endif %}" data-canonical="{{ canonical }}" data-permalink="{{ post.url | remove_first: "/" }}" data-markdown="{{ md_absolute | bonbon_demo }}"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share</button>

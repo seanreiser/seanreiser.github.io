@@ -1,6 +1,10 @@
 ---
+layout: page
 title: AI disclosure
-author: Seán Reiser
+description: How I use AI on this blog.
+permalink: /ai-disclosure.html
+md_path: /ai-disclosure.md
+share_title: AI disclosure
 ---
 
 ## How I use AI
@@ -36,15 +40,3 @@ I use AI to work as a CMS: it builds the pages and publishes them. My AI agent d
 ## Why is the link to this page SR:orac?
 
 You will see SR:orac in the footer of this site. It is my initials, SR, and ORAC, my AI agent, joined by a colon. It comes from the old convention on typed letters, where the initials after the colon named the typist. Here I dictate the words, and ORAC does the typing, posting, and managing. So SR:orac means written by me, typed by ORAC.
-
----
-
-[Subscribe to an RSS feed of Markdown posts](https://seanreiser.com/index-md.xml)
-
-[Facebook](https://www.facebook.com/seanreiser) · [X](https://x.com/seanreiser) · [Threads](https://www.threads.net/@seanreiser) · [Email](mailto:blog@seanreiser.com)
-
-[SR:orac](/ai-disclosure.md) - AI disclaimer
-
-seanreiser.com · © 1969–2026 Seán Reiser
-
-Abandon all hope, ye who press enter here
