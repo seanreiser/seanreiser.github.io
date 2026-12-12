@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% if page.url == "/" %}<title>{{ site.title }}</title>{% else %}<title>{{ page.title }} | {{ site.title }}</title>{% endif %}
-{%- assign meta_desc = page.description | default: site.description -%}
+{%- if page.type -%}{%- assign meta_desc = page.content | meta_description -%}{%- else -%}{%- assign meta_desc = page.description | default: site.description -%}{%- endif -%}
 {%- if page.url == "/" -%}{%- assign meta_title = site.title -%}{%- else -%}{%- assign meta_title = page.title | append: " | " | append: site.title -%}{%- endif -%}
 {%- assign canonical_path = page.url | replace: ".html", "" -%}
 {%- if page.url == "/" -%}{%- assign canonical_path = "/" -%}{%- endif -%}

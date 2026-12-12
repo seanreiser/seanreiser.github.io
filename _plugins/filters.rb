@@ -38,6 +38,24 @@ module BlogFilters
     "#{minutes} minute read"
   end
 
+  # Meta description from a post body: the first paragraph only, never
+  # into the second. A short first paragraph stands whole; a long one
+  # is cut at the last sentence ending within the limit.
+  def meta_description(input, limit = 200)
+    para = _paragraphs(input).first.to_s.gsub(/\s+/, " ").strip
+    return para if para.length <= limit
+
+    cut = para[0, limit]
+    # Last sentence ending within the limit: punctuation, space, then a
+    # capital (so abbreviations like "U.S. government" don't count).
+    idx = nil
+    cut.scan(/[.!?] (?=[A-Z0-9"“'])/) { idx = Regexp.last_match.begin(0) }
+    return cut[0, idx + 1] if idx
+
+    space = cut.rindex(" ")
+    space ? "#{cut[0, space]}…" : "#{cut}…"
+  end
+
   # BonBon demo address for a Markdown page absolute URL.
   def bonbon_demo(md_absolute_url)
     "https://demo.bonbonweb.org/?url=#{ERB::Util.url_encode(md_absolute_url.to_s)}"
