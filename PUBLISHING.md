@@ -66,6 +66,20 @@ them. There is no separate article list: everything derives from
    page 2 appeared for the first time — that check is done; the next
    pagination milestone is page 3 at the 21st post.
 
+## Meta descriptions (decided Dec 12, 2026)
+
+- Short posts (notes): automatic, no prompt. First paragraph only,
+  never into the second; a short first paragraph stands whole, a long
+  one is cut at the last sentence ending within 200 characters
+  (`meta_description` filter in `_plugins/filters.rb`).
+- Long posts (articles): ORAC auto-generates a summary under the
+  limit from the piece at save time, alongside the tags prompt, and
+  Seán edits/approves it before it is stored as the post's
+  `description`. Rationale: an article's meaning may be buried deeper
+  in the piece than its first paragraph. Not built yet — template
+  change needed so a stored `description` wins over the excerpt rule
+  for long posts. Until then, long posts use the excerpt rule too.
+
 ## Editing static pages
 
 `about.md`, `contact.md`, `ai-disclosure.md`, and `404.html` are the
