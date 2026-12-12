@@ -1,0 +1,51 @@
+title: iSEÁNREISER
+description: "~ is where the <3 is"
+# The site address lives on this one line. At launch, change it to
+# https://seanreiser.com and feeds, sharing cards, discovery tags and
+# Markdown links follow.
+url: https://seanreiser.github.io
+# Share/copy-link canonicals already point at the real domain, as they
+# did on the hand-built site. At launch this equals url above.
+share_base: https://seanreiser.com
+author: Seán Reiser
+timezone: America/New_York
+permalink: /:year/:month/:day/:title.html
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+  typographic_symbols:
+    hellip: "..."
+    mdash: "--"
+    ndash: "--"
+    laquo: "<<"
+    raquo: ">>"
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - _tools
+  - PUBLISHING.md
+  - PUSH-PLAN.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  # Old hand-built output still in the repo from before the Jekyll
+  # conversion. Excluded so it never reaches the built site; delete
+  # from the repo in a later cleanup.
+  - .nojekyll
+  - index.md
+  - about.html
+  - contact.html
+  - ai-disclosure.html
+  - archives.html
+  - archives.md
+  - archives
+  - index-md.xml
+  - .well-known
+  - 2026
