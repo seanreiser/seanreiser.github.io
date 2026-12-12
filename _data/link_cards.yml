@@ -52,3 +52,9 @@ unemployment-systems:
     title: 'Online unemployment systems are offline in many states after reported AI attacks'
     description: 'Websites allowing people to access unemployment benefits have gone offline this week in several US states, and artificial intelligence attacks are to blame, according to reporting from The Associated Press.'
     domain: 'cnn.com'
+fight-ai-with-ai:
+  - url: 'https://www.cybersecuritydive.com/news/trump-cybersecurity-memorandum-ai-networks-grants-incident-response/877160/'
+    image: 'https://imgproxy.divecdn.com/ynriFiROj5vKOCRf2SqdEQHLO1tQZzbBZgTJig67vUA/g:nowe:0:0/c:3200:1807/rs:fit:770:435/Z3M6Ly9kaXZlc2l0ZS1zdG9yYWdlL2RpdmVpbWFnZS9HZXR0eUltYWdlcy0yMjI2NzA5NzMwXzBvTmUyQjYuanBn.webp'
+    title: 'Trump memo stresses unmet cyber defenses amid AI-fueled attack surge'
+    description: 'Many efforts outlined in Trump''s directive are already underway and remain mostly unfulfilled.'
+    domain: 'cybersecuritydive.com'
