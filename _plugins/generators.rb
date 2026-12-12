@@ -1,6 +1,16 @@
-# Generators: listing pagination pages (page2, page3, ...) and the
-# monthly archive pages. Everything derives from the posts themselves;
-# there is no separate article list to drift.
+# Generators: listing pagination pages (page2, page3, ...), the
+# monthly archive pages, and topic pages. Everything derives from the
+# posts themselves; there is no separate article list to drift.
+#
+# Topic pages (decided Dec 12, 2026): one generated page per tag
+# listed in `topic_pages` in _config.yml, at /topics/<slug>.html with
+# a Markdown twin at /topics/<slug>.md. The page is generated from
+# the tag — no hardcoded post list, no hand-written intro — so any
+# future post carrying the tag appears automatically, newest first.
+# This is the standard design for all topic pages; enabling another
+# topic is a config change, not new code. Topics has not officially
+# returned and the minimum-posts rule is undecided, so only
+# hand-picked tags are enabled.
 #
 # Listing maths (feature lock, Dec 11 2026): 10 entries per page; a
 # pinned post sits above page 1 and the second page first appears at
@@ -59,7 +69,7 @@ module BlogGenerators
       end
 
       index = Jekyll::PageWithoutAFile.new(site, site.source, "", "archives.html")
-      index.data["layout"] = "archives_index"
+      index.data["layout"] = "archive_index"
       index.data["title"] = "Archives"
       index.data["description"] = "Browse all posts by month."
       index.data["md_path"] = "/archives.md"
@@ -77,6 +87,33 @@ module BlogGenerators
         page.data["archive_month"] = month
         page.data["archive_label"] = label
         page.data["md_path"] = format("/archives/%04d-%02d.md", year, month)
+        page.data["share_title"] = label
+        page.content = ""
+        site.pages << page
+      end
+    end
+  end
+
+  class TopicsGenerator < Jekyll::Generator
+    safe true
+    priority :low
+
+    def generate(site)
+      Array(site.config["topic_pages"]).each do |tag|
+        tag = tag.to_s.strip
+        next if tag.empty?
+
+        slug = Jekyll::Utils.slugify(tag)
+        # Heading form of the tag: first letter capitalised, the rest
+        # as written ("smart glasses" -> "Smart glasses").
+        label = tag[0].upcase + tag[1..]
+        page = Jekyll::PageWithoutAFile.new(site, site.source, "topics", "#{slug}.html")
+        page.data["layout"] = "topic"
+        page.data["title"] = label
+        page.data["description"] = "Posts about #{tag}."
+        page.data["topic_tag"] = tag
+        page.data["topic_label"] = label
+        page.data["md_path"] = "/topics/#{slug}.md"
         page.data["share_title"] = label
         page.content = ""
         site.pages << page

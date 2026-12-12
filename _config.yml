@@ -9,6 +9,13 @@ url: https://seanreiser.github.io
 share_base: https://seanreiser.com
 author: Seán Reiser
 timezone: America/New_York
+# Topic pages are generated from tags, one page per tag listed here
+# (/topics/<slug>.html plus its .md twin). Enabling a topic is adding
+# its tag to this list; the page itself is never hand-edited. Topics
+# has not officially returned and the minimum-posts rule is still
+# undecided, so this stays a short hand-picked list for now.
+topic_pages:
+  - smart glasses
 permalink: /:year/:month/:day/:title.html
 markdown: kramdown
 kramdown:

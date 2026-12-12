@@ -1,0 +1,24 @@
+---
+layout: default
+---
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ page.topic_label }}</li>
+          </ol>
+        </nav>
+        <article class="article-body">
+          <h1>{{ page.topic_label }}</h1>
+          <ul class="recent-list">
+{% for post in site.posts %}
+{% if post.tags contains page.topic_tag %}
+{% if post.type == "long" %}
+            <li><a href="{{ post.url }}">{{ post.title }}</a> · {{ post.date | date: "%B %-d, %Y" }}</li>
+{% else %}
+            <li><a href="{{ post.url }}">{{ post.date | date: "%B %-d, %Y" }}: {{ post.topic }}</a></li>
+{% endif %}
+{% endif %}
+{% endfor %}
+          </ul>
+        </article>
+        <p><a href="/index.html">← Back to latest posts</a></p>
