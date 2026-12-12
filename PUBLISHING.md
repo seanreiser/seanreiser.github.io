@@ -80,6 +80,16 @@ them. There is no separate article list: everything derives from
   change needed so a stored `description` wins over the excerpt rule
   for long posts. Until then, long posts use the excerpt rule too.
 
+## RSS notes
+
+- Titleless items are valid RSS: the spec requires a title OR a
+  description on an item, not both (Seán, Dec 12, 2026). Our notes
+  carry full text in the feed, so the description side is covered.
+  Do not block or "fix" a future titleless design on RSS grounds.
+  Internal note titles currently exist for sidebar/archives
+  listings, share-card titles, Share button accessible names, and
+  readable permalinks — design choices, not RSS requirements.
+
 ## Editing static pages
 
 `about.md`, `contact.md`, `ai-disclosure.md`, and `404.html` are the
@@ -87,6 +97,25 @@ sources; their Markdown twins are generated from the same bodies.
 Sidebar bio and menu live in `_includes/sidebar.html` and
 `_includes/header.html`. The Markdown footer is `_tools/footer.md`;
 editing it updates every Markdown page on the next build.
+
+## Topic pages
+
+Topic pages are generated from tags, never hand-edited (decided
+Dec 12, 2026, first instance: smart glasses). Each tag listed in
+`topic_pages` in `_config.yml` gets a page at
+`/topics/<slug>.html` with its Markdown twin at
+`/topics/<slug>.md`, listing every post carrying that tag, newest
+first, in the archives listing style (long posts by title, short
+posts by date and topic label). No hardcoded post list and no
+hand-written intro, so a future post with the tag appears
+automatically. This is the standard design for all topic pages;
+enabling another topic is adding its tag to the config list, not
+new code. The HTML side is `TopicsGenerator` in
+`_plugins/generators.rb` with `_layouts/topic.html`; the Markdown
+twin comes from `render_topics` in `_tools/build_markdown.py`,
+which reads the same config list. Topics has not officially
+returned and the minimum-posts rule for a tag to surface is still
+undecided, so only hand-picked tags are enabled for now.
 
 ## Launch (associating seanreiser.com)
 
@@ -102,3 +131,9 @@ editing it updates every Markdown page on the next build.
 4. Remind Seán about the possible BonBon issue (meta-tag convention
    for Markdown twins; comment on issue 6 or reference it, do not
    file a duplicate). Filing needs his go-ahead on exact text.
+5. Two to three days after launch: remind Seán about the held
+   "Kept Honest" note (draft in
+   `hidden_files/queued-kept-honest-post.md`, blog + Facebook
+   versions, correction "which of course it did" applied). He wants
+   it posted then; publishing needs his approval taps. Set the
+   reminder when the launch date is known.
