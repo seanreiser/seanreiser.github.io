@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{% assign listing_page = page.listing_page | default: 1 %}
+{% assign today_epoch = site.time | date: "%s" | plus: 0 %}
+{% assign pinned_posts = "" | split: "" %}
+{% for post in site.posts %}
+{% if post.pinned %}
+{% assign until_epoch = post.pinned_until | date: "%s" | plus: 0 %}
+{% if until_epoch >= today_epoch %}{% assign pinned_posts = pinned_posts | push: post %}{% endif %}
+{% endif %}
+{% endfor %}
+{% assign other_posts = "" | split: "" %}
+{% for post in site.posts %}
+{% unless pinned_posts contains post %}{% assign other_posts = other_posts | push: post %}{% endunless %}
+{% endfor %}
+{% assign first_capacity = 10 | minus: pinned_posts.size %}
+{% assign remaining = other_posts.size | minus: first_capacity %}
+{% if remaining > 0 %}{% assign extra_pages = remaining | divided_by: 10.0 | ceil %}{% else %}{% assign extra_pages = 0 %}{% endif %}
+{% assign total_pages = extra_pages | plus: 1 %}
+{% assign total_posts = site.posts.size %}
+{% if listing_page == 1 %}
+{% assign offset = 0 %}{% assign limit = first_capacity %}
+{% assign showing_from = 1 %}
+{% assign showing_to = pinned_posts.size | plus: limit %}
+{% if showing_to > total_posts %}{% assign showing_to = total_posts %}{% endif %}
+{% else %}
+{% assign steps = listing_page | minus: 2 %}
+{% assign offset = steps | times: 10 | plus: first_capacity %}
+{% assign limit = 10 %}
+{% assign showing_from = offset | plus: pinned_posts.size | plus: 1 %}
+{% assign showing_to = showing_from | plus: 9 %}
+{% if showing_to > total_posts %}{% assign showing_to = total_posts %}{% endif %}
+{% endif %}
+        <h1 class="visually-hidden">All posts</h1>
+        <h2>Latest posts</h2>
+        <p class="status-line">Showing posts {{ showing_from }} to {{ showing_to }} of {{ total_posts }} — 10 per page.</p>
+{% if listing_page == 1 %}
+{% for post in pinned_posts %}
+{% include listing_entry.html post=post pinned=true %}
+{% endfor %}
+{% endif %}
+{% for post in other_posts offset: offset limit: limit %}
+{% include listing_entry.html post=post %}
+{% endfor %}
+        <nav class="pager" aria-label="Listing pages">
+{% if listing_page > 1 %}
+{% assign newer_page = listing_page | minus: 1 %}
+          <a href="{% if newer_page == 1 %}/{% else %}/page{{ newer_page }}/{% endif %}">← Newer</a>
+{% else %}
+          <span class="pager-disabled">← Newer</span>
+{% endif %}
+          <span class="pager-info">Page {{ listing_page }} of {{ total_pages }}</span>
+{% for num in (1..total_pages) %}
+{% if num == listing_page %}
+          <span class="pager-current" aria-current="page">{{ num }}</span>
+{% else %}
+          <a href="{% if num == 1 %}/{% else %}/page{{ num }}/{% endif %}">{{ num }}</a>
+{% endif %}
+{% endfor %}
+{% if listing_page < total_pages %}
+          <a href="/page{{ listing_page | plus: 1 }}/">Older →</a>
+{% else %}
+          <span class="pager-disabled">Older →</span>
+{% endif %}
+        </nav>

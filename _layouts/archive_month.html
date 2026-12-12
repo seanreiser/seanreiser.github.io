@@ -1,0 +1,29 @@
+---
+layout: default
+---
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="/archives.html">Archives</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ page.archive_label }}</li>
+          </ol>
+        </nav>
+        <article class="article-body">
+          <h1>{{ page.archive_label }}</h1>
+          <ul class="recent-list">
+{% assign month_key = page.archive_year | append: "-" %}
+{% if page.archive_month < 10 %}{% assign month_key = month_key | append: "0" %}{% endif %}
+{% assign month_key = month_key | append: page.archive_month %}
+{% for post in site.posts %}
+{% assign post_month = post.date | date: "%Y-%m" %}
+{% if post_month == month_key %}
+{% if post.type == "long" %}
+            <li><a href="{{ post.url }}">{{ post.title }}</a> · {{ post.date | date: "%B %-d, %Y" }}</li>
+{% else %}
+            <li><a href="{{ post.url }}">{{ post.date | date: "%B %-d, %Y" }}: {{ post.topic }}</a></li>
+{% endif %}
+{% endif %}
+{% endfor %}
+          </ul>
+        </article>
+        <p><a href="/index.html">← Back to latest posts</a></p>

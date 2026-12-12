@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{% if page.type == "long" %}
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
+          </ol>
+        </nav>
+        <article class="article-body">
+          <h1>{{ page.title }}</h1>
+          <p class="byline">By Seán Reiser · {{ page.date | date: "%B %-d, %Y" }} · {{ page.content | reading_time }}</p>
+{{ content }}
+        </article>
+{% else %}
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="/index.html">Latest posts</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
+          </ol>
+        </nav>
+        <h1 class="visually-hidden">{{ page.date | date: "%B %-d, %Y" }}: {{ page.topic }}</h1>
+        <h2>Short post</h2>
+        <div class="short-post-card">
+          <p class="byline">By Seán Reiser · {{ page.date | date: "%B %-d, %Y" }}</p>
+{{ content }}
+{% include link_cards.html post=page %}
+        </div>
+        <p class="permalink-line">Permalink: <a href="{{ page.url }}">seanreiser.com{{ page.url | replace: ".html", "" }}</a> — this address never moves.</p>
+        <p><a href="/index.html">← Back to latest posts</a></p>
+{% endif %}
