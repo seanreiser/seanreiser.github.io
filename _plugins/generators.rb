@@ -24,6 +24,8 @@ module BlogGenerators
     today = site.time.to_date
     site.posts.docs.select do |post|
       next false unless post.data["pinned"]
+      from_date = post.data["pinned_from"]
+      next false if from_date && from_date.to_date > today
       until_date = post.data["pinned_until"]
       until_date.nil? || until_date.to_date >= today
     end

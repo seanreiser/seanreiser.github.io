@@ -6,8 +6,9 @@ layout: default
 {% assign pinned_posts = "" | split: "" %}
 {% for post in site.posts %}
 {% if post.pinned %}
+{% assign from_epoch = post.pinned_from | date: "%s" | plus: 0 %}
 {% assign until_epoch = post.pinned_until | date: "%s" | plus: 0 %}
-{% if until_epoch >= today_epoch %}{% assign pinned_posts = pinned_posts | push: post %}{% endif %}
+{% if from_epoch <= today_epoch %}{% if post.pinned_until == nil or until_epoch >= today_epoch %}{% assign pinned_posts = pinned_posts | push: post %}{% endif %}{% endif %}
 {% endif %}
 {% endfor %}
 {% assign other_posts = "" | split: "" %}
