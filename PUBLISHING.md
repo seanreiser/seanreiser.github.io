@@ -53,6 +53,17 @@ them. There is no separate article list: everything derives from
 3. Pinned post: add `pinned: true` and `pinned_until: YYYY-MM-DD` to
    the front matter. It sits above the home listing; pagination maths
    is in `_plugins/generators.rb`. The Markdown home page ignores pins.
+   Optional `pinned_from: YYYY-MM-DD` delays the pin: before that
+   date the post lists in normal date order with no pill; the
+   scheduled rebuild pins it when the date arrives (Dec 12, 2026).
+
+3a. Scheduled post: date it in the future and push as usual. Jekyll
+   holds it from the HTML side; the Markdown builder holds it too
+   (future-date filter, Dec 12, 2026). The workflow rebuilds every
+   15 minutes on a schedule trigger, so the post publishes itself
+   within 15 minutes of its date/time (Eastern offset in the front
+   matter is honored). Approval taps happen at queue time only.
+   Pin expiry and pin start also take effect on scheduled rebuilds.
 
 4. Push to `main` in batches of a handful of files (connector push
    size limit), each batch its own approval card. Commit the matching
