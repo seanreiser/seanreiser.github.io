@@ -4,8 +4,6 @@
 
   BLUE INVENTORY
   Every blue used on the page, with its hex code and where it is used.
-  The blues come from Drupal's brand palette, but the page itself must
-  never mention Drupal.
 
   - Primary Blue #0678BE — headings, links, buttons, the masthead name,
     the Copy link icon, the blockquote left border, listing-card top
@@ -15,7 +13,7 @@
   - Navy #064771 — the menu bar background. White text on it is 9.78:1.
   - Light Navy #0D7DC1 — the menu hover background.
   - Deep Navy #003E66 — hover and pressed states elsewhere on the page.
-  - Light Blue #53B0EB — part of the Drupal palette, but not used
+  - Light Blue #53B0EB — in the palette, but not used
     anywhere on the page.
   - Pale Blue #E6F2F9 — the pinned listing-entry background (a 10%
     tint of Primary Blue). Black text on it is well above AA.
@@ -1047,4 +1045,18 @@ blockquote cite {
   color: var(--text-muted);
   font-size: 0.85rem;
   margin-top: 0.25rem;
+}
+
+/* Weekend build additions (Dec 11, 2026): Markdown share row icon
+   (black, Markdown has no brand color), About-box link. */
+.share-list .fa-markdown {
+  color: #000000;
+}
+
+#share-modal .fa-markdown {
+  color: #000000;
+}
+
+.about-more {
+  margin-top: 0.5rem;
 }
