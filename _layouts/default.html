@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% if page.url == "/" %}<title>{{ site.title }}</title>{% else %}<title>{{ page.title }} | {{ site.title }}</title>{% endif %}
-<meta name="description" content="{{ page.description | default: site.description | escape }}">
+{%- assign meta_desc = page.description | default: site.description -%}
+{%- if page.url == "/" -%}{%- assign meta_title = site.title -%}{%- else -%}{%- assign meta_title = page.title | append: " | " | append: site.title -%}{%- endif -%}
+{%- assign canonical_path = page.url | replace: ".html", "" -%}
+{%- if page.url == "/" -%}{%- assign canonical_path = "/" -%}{%- endif -%}
+{%- assign canonical_url = site.url | append: canonical_path -%}
+<meta name="description" content="{{ meta_desc | escape }}">
+<link rel="canonical" href="{{ canonical_url }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }} (Markdown)" href="{{ site.url }}/index-md.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -15,12 +23,30 @@
 {% if page.url == "/" %}{% assign md_path = "/index.md" %}{% endif %}
 {% if page.listing_page %}{% assign md_path = "/index.md" %}{% endif %}
 <link rel="alternate" type="text/markdown" href="{{ site.url }}{{ md_path }}">
-<meta property="og:title" content="{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}">
+<meta name="theme-color" content="#0678BE">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="{{ meta_title | escape }}">
 <meta property="og:type" content="{% if page.type %}article{% else %}website{% endif %}">
-<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:description" content="{{ meta_desc | escape }}">
 <meta property="og:image" content="{{ site.url }}/og-image-blue.png">
-<meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2240">
+<meta property="og:image:height" content="1120">
+<meta property="og:image:alt" content="The iSEÁNREISER wordmark: a white lowercase i with a red bottom third on a blue square, followed by SEÁNREISER in blue.">
+{%- if page.type %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<meta property="article:author" content="Seán Reiser">
+{%- for tag in page.tags %}
+<meta property="article:tag" content="{{ tag | escape }}">
+{%- endfor %}
+{%- endif %}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ meta_title | escape }}">
+<meta name="twitter:description" content="{{ meta_desc | escape }}">
+<meta name="twitter:image" content="{{ site.url }}/og-image-blue.png">
+<meta name="twitter:image:alt" content="The iSEÁNREISER wordmark: a white lowercase i with a red bottom third on a blue square, followed by SEÁNREISER in blue.">
 </head>
 <body>
 {% include header.html %}
