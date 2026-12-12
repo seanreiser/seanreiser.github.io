@@ -12,4 +12,4 @@ Seán Reiser is a technologist. He has worked in IT for over 35 years, building 
 
 He lost his sight recently to a retinal detachment. He writes here about going blind later in life, and about the technology that makes it possible to keep working and reading: VoiceOver, blind tech, and accessibility, along with RSS, artificial intelligence, and the occasional Yankees game, Doctor Who, and Star Trek.
 
-This is a personal blog, written by voice. Seán composes posts by speaking them, and his AI agent handles the posting. If you want to reach him, write to [blog@seanreiser.com](mailto:blog@seanreiser.com).
+This is a personal blog, written by voice. Seán composes posts by speaking them, and his AI agent handles the posting. If you want to reach him, write to [sean@seanreiser.com](mailto:sean@seanreiser.com).
