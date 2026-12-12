@@ -1,0 +1,54 @@
+# Link-preview cards for short posts, frozen at publish time.
+# Keyed by post slug. A post may have more than one card.
+ai-limits:
+  - url: 'https://www.theneuron.ai/newsletter/microsoft-wants-ai-limits-in-law/'
+    image: 'https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/9237ac90-2c2a-4ad4-815a-c7f36739bb09/Microsoft_and_Anthropic_Fence_Off_AI_Code.png?t=1796794015'
+    title: 'Microsoft wants AI limits in law'
+    description: 'Microsoft asked Congress to put limits into law. Anthropic wrote a ban into its own rulebook.'
+    domain: 'theneuron.ai'
+character-ai:
+  - url: 'https://www.schneier.com/blog/archives/2026/12/character-ai-wants-to-sell-its-personal-data.html'
+    title: 'Character.ai Wants to Sell Its Personal Data - Schneier on Security'
+    description: 'The company Character.ai, now in bankruptcy proceedings, wants to sell millions of chat transcripts. A coalition of state attorneys general are suing to block the sale. This is not the first time we''ve seen data as a valuable asset in a bankruptcy proceeding.'
+    domain: 'schneier.com'
+cryptanalysis:
+  - url: 'https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/'
+    image: 'https://www.bleepstatic.com/content/hl-images/2022/10/09/cyber-key.jpg'
+    title: 'Anthropic blocks AI-assisted cryptanalysis amid fears of ECC weakness'
+    description: 'Anthropic has introduced new safeguards and updated its usage policy to prevent its Claude AI models from developing new methods to break widely used cryptography, amid growing concerns over a reported weakness in elliptic curve cryptography (ECC).'
+    domain: 'bleepingcomputer.com'
+crypto-weaknesses:
+  - url: 'https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html'
+    image: 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPGC5J3robxK_XGzjjg2Kmwcd2ZqzrYhoHpQkoRNe2xgvoECDk4_tj7z4Fvz0EdCWsWP_M8B7bea-e6Bw9QPk64SUwYU6ROjeTB-16fW5yyvgkiBki51w6g1i6Jz2iUE2r9QGvXKjyka9sWrgX3WMPuqpBYq1zMk9XPMGNL0ivjWLgyE4-24Zrwy93gc8/s1600/open-ai.jpg'
+    title: 'OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing'
+    description: 'OpenAI and Anthropic say their researchers found cryptographic weaknesses behind the NSA warning, but NIST''s post-quantum standards are unaffected.'
+    domain: 'thehackernews.com'
+cryptography-researchers-push-back:
+  - url: 'https://www.scientificamerican.com/article/scientists-call-out-anthropic-openai-saying-preventing-ai-from-codebreaking-is-riskier-in-the-long-term/'
+    image: 'https://static.scientificamerican.com/dam/asset/7a61d9fc-eb43-4bda-b162-77e7cc75d050/Anthropic.jpg?m=1797019545.173&w=600'
+    title: 'Scientists call out Anthropic, OpenAI, saying preventing AI from code breaking is riskier in the long term | Scientific American'
+    description: 'A group of cryptography experts say preventing researchers from using models such as Claude to crack codes makes it harder to find new vulnerabilities'
+    domain: 'scientificamerican.com'
+doordash-breach:
+  - url: 'https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/'
+    image: 'https://www.bleepstatic.com/content/hl-images/2026/12/03/doordash.jpg'
+    title: 'DoorDash discloses data breach caused by AI-powered cyberattack'
+    description: 'DoorDash is notifying users of a data breach after threat actors used automated AI tools to breach the company''s systems and steal customer information.'
+    domain: 'bleepingcomputer.com'
+dwarf-planet:
+  - url: 'https://www.theneuron.ai/news/claude-dwarf-planet-candidate-nasa-telescope-images/'
+    title: 'Claude Helps Find a Dwarf Planet Candidate in NASA Data'
+    description: 'Claude helped an astrophysics student identify a possible dwarf planet in archival NASA images. Here''s how astronomers independently verified the find.'
+    domain: 'theneuron.ai'
+sans-ai:
+  - url: 'https://architecturedigest.net/sans-ai-font-designed-to-read-as-complete-nonsense-for-machine-learning'
+    image: 'https://static-2026.dezeen.com/uploads/2026/12/sans-ai-font_dezeen_2364_col_2-1024x1024.jpg'
+    title: 'Sans AI font designed to read as "complete nonsense" for machine learning'
+    description: 'Type design studio Public Letters, in collaboration with the Royal Melbourne Institute of Technology, has developed Sans AI, a font that was purposely designed to be indecipherable to artificial intelligence.'
+    domain: 'architecturedigest.net'
+unemployment-systems:
+  - url: 'https://www.cnn.com/2026/12/09/us/ai-attacks-us-unemployment-intl-hnk?cid=external-feeds_iluminar_meta'
+    image: 'https://media.cnn.com/api/v1/images/stellar/prod/ap26247533499377.jpg?c=16x9&q=w_800,c_fill'
+    title: 'Online unemployment systems are offline in many states after reported AI attacks'
+    description: 'Websites allowing people to access unemployment benefits have gone offline this week in several US states, and artificial intelligence attacks are to blame, according to reporting from The Associated Press.'
+    domain: 'cnn.com'

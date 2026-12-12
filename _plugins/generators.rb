@@ -1,0 +1,86 @@
+# Generators: listing pagination pages (page2, page3, ...) and the
+# monthly archive pages. Everything derives from the posts themselves;
+# there is no separate article list to drift.
+#
+# Listing maths (feature lock, Dec 11 2026): 10 entries per page; a
+# pinned post sits above page 1 and the second page first appears at
+# the 11th post. So page 1 shows the pinned post(s) plus enough newest
+# other posts to fill 10 slots, and the rest flow onto later pages.
+
+module BlogGenerators
+  PER_PAGE = 10
+
+  def self.active_pinned(site)
+    today = site.time.to_date
+    site.posts.docs.select do |post|
+      next false unless post.data["pinned"]
+      until_date = post.data["pinned_until"]
+      until_date.nil? || until_date.to_date >= today
+    end
+  end
+
+  def self.listing_pages(site)
+    pinned = active_pinned(site)
+    others = site.posts.docs - pinned
+    first_capacity = PER_PAGE - pinned.length
+    first_capacity = 0 if first_capacity.negative?
+    remaining = others.length - first_capacity
+    extra = remaining.positive? ? (remaining.to_f / PER_PAGE).ceil : 0
+    1 + extra
+  end
+
+  class PaginationGenerator < Jekyll::Generator
+    safe true
+    priority :low
+
+    def generate(site)
+      total = BlogGenerators.listing_pages(site)
+      (2..total).each do |num|
+        page = Jekyll::PageWithoutAFile.new(site, site.source, "page#{num}", "index.html")
+        page.data["layout"] = "home"
+        page.data["listing_page"] = num
+        page.data["title"] = "Page #{num}"
+        page.data["description"] = "Older posts, page #{num}."
+        page.content = ""
+        site.pages << page
+      end
+    end
+  end
+
+  class ArchivesGenerator < Jekyll::Generator
+    safe true
+    priority :low
+
+    def generate(site)
+      months = {}
+      site.posts.docs.each do |post|
+        key = [post.date.year, post.date.month]
+        (months[key] ||= []) << post
+      end
+
+      index = Jekyll::PageWithoutAFile.new(site, site.source, "", "archives.html")
+      index.data["layout"] = "archives_index"
+      index.data["title"] = "Archives"
+      index.data["description"] = "Browse all posts by month."
+      index.data["md_path"] = "/archives.md"
+      index.data["share_title"] = "Archives"
+      index.content = ""
+      site.pages << index
+
+      months.each do |(year, month), _posts|
+        label = Date.new(year, month, 1).strftime("%B %Y")
+        page = Jekyll::PageWithoutAFile.new(site, site.source, "archives", format("%04d-%02d.html", year, month))
+        page.data["layout"] = "archive_month"
+        page.data["title"] = label
+        page.data["description"] = "All posts from #{label}."
+        page.data["archive_year"] = year
+        page.data["archive_month"] = month
+        page.data["archive_label"] = label
+        page.data["md_path"] = format("/archives/%04d-%02d.md", year, month)
+        page.data["share_title"] = label
+        page.content = ""
+        site.pages << page
+      end
+    end
+  end
+end
