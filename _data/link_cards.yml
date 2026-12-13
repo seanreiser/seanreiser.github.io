@@ -63,3 +63,20 @@ humanware-on-ai-smart-glasses-and-vision-loss:
     title: 'AI Smart Glasses for Vision Loss: Uses and Research - HumanWare'
     description: 'Explore how AI smart glasses support people with vision loss, what recent research shows, and where accessibility-focused software could take them next.'
     domain: 'humanware.com'
+
+stupidity-can-outdo-ai:
+  - url: 'https://www.theregister.com/security/2026/12/03/it-guy-emailed-passwords-to-his-wife-who-promptly-lost-them-in-a-phishing-attack/5314101'
+    title: 'IT guy emailed passwords to his wife, who promptly lost them in a phishing attack'
+    description: 'The company lost millions of dollars'
+    domain: 'theregister.com'
+gpt-62-astra-historical-mystery:
+  - url: 'https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical'
+    image: 'https://substack-post-media.s3.amazonaws.com/public/images/85c196c7-1cc6-440f-b086-de25bf788ac1_1672x941.png'
+    title: 'GPT 6.2 Astra Solves a Historical Mystery'
+    description: 'GPT-6.2 Astra identified the creator of an anonymous 1808 sketchbook in 22 minutes, and pointed to a forgotten diary that proved it.'
+    domain: 'generativehistory.substack.com'
+sticky-note-password:
+  - url: 'https://www.theregister.com/security/2026/11/19/sticky-note-on-monitor-provided-keys-to-the-companys-kingdom/5310908'
+    title: 'Sticky note on monitor provided keys to the company''s kingdom'
+    description: 'Don''t leave your credentials out in public, where any visitor can see them.'
+    domain: 'theregister.com'
