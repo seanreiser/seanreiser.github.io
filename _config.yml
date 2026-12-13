@@ -1,11 +1,9 @@
 title: SeanReiser.com
 description: "~ is where the <3 is"
-# The site address lives on this one line. At launch, change it to
-# https://seanreiser.com and feeds, sharing cards, discovery tags and
-# Markdown links follow.
-url: https://seanreiser.github.io
-# Share/copy-link canonicals already point at the real domain, as they
-# did on the hand-built site. At launch this equals url above.
+# The site address lives on this one line. Feeds, sharing cards,
+# discovery tags and Markdown links follow it.
+url: https://seanreiser.com
+# Share/copy-link canonicals point at the same domain.
 share_base: https://seanreiser.com
 author: Seán Reiser
 timezone: America/New_York
