@@ -24,6 +24,7 @@
             <li><a href="https://www.threads.net/intent/post?text={{ share_text | append: " " | append: canonical | share_encode }}" aria-label="Share on Threads"><i class="fa-brands fa-threads" aria-hidden="true"></i> Threads</a></li>
             <li><a href="mailto:?subject={{ share_title | share_encode }}&amp;body={% if page.type == "short" %}{{ email_body | share_encode }}{% else %}{{ canonical | share_encode }}{% endif %}" aria-label="Share by email"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email</a></li>
             <li><button type="button" data-copy-link="{{ canonical }}" aria-label="Copy link to {% if page.type == "short" %}this short post{% elsif page.type == "long" %}this article{% elsif page.url == "/" %}this blog{% else %}this page{% endif %}"><i class="fa-solid fa-link" aria-hidden="true"></i> Copy link</button></li>
-            <li><a href="{{ md_absolute | bonbon_demo }}" target="_blank" rel="noopener" aria-label="Read the Markdown version in the BonBon demo (opens in a new tab)"><i class="fa-brands fa-markdown" aria-hidden="true"></i> Markdown</a></li>
+            <li><a href="{{ md_absolute }}" aria-label="Read the Markdown file directly"><i class="fa-brands fa-markdown" aria-hidden="true"></i> Markdown file</a></li>
+            <li><a href="{{ md_absolute | bonbon_demo }}" target="_blank" rel="noopener" aria-label="Read the Markdown version in the BonBon demo (opens in a new tab)"><i class="fa-brands fa-markdown" aria-hidden="true"></i> Markdown in BonBon</a></li>
           </ul>
         </section>

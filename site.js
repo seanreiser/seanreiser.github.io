@@ -152,6 +152,7 @@
   var shareModalCopy = document.getElementById("share-modal-copy");
   var shareModalPermalink = document.getElementById("share-modal-permalink");
   var shareModalMarkdown = document.getElementById("share-modal-markdown");
+  var shareModalMarkdownFile = document.getElementById("share-modal-markdown-file");
 
   /* Short-post titles start with their date ("December 10, 2026: ...");
      long-post titles do not. Used only for the modal Copy link label. */
@@ -183,6 +184,9 @@
       }
       if (shareModalMarkdown) {
         shareModalMarkdown.setAttribute("href", data.markdown || "");
+      }
+      if (shareModalMarkdownFile) {
+        shareModalMarkdownFile.setAttribute("href", data.markdownFile || "");
       }
       /* Escape, backdrop click, focus trap and focus return are Bootstrap's
          job. Guarded so a missing Bootstrap bundle breaks nothing. */
