@@ -1,4 +1,4 @@
-# Custom Liquid filters for the iSEÁNREISER blog.
+# Custom Liquid filters for the SeanReiser.com blog.
 require "erb"
 require "cgi"
 

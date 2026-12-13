@@ -1,4 +1,4 @@
-# iSEÁNREISER
+# SeanReiser.com
 
 Seán Reiser's blog. Jekyll source; GitHub Actions builds the HTML site,
 then `_tools/build_markdown.py` generates the Markdown (BonBon) version
