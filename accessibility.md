@@ -7,7 +7,7 @@ md_path: /accessibility.md
 share_title: Accessibility
 ---
 
-This blog is written by a blind man, and it is built to be read by everybody, regardless of their disability. I use VoiceOver on my iPhone to read and manage this site, and if something here doesn't work with a screen reader, that's a bug, and I want to hear about it.
+This blog is written by a blind man, and it is built to be read by everybody, regardless of their disability. I use a screen reader to read and manage this site, and if something here doesn't work with a screen reader, that's a bug, and I want to hear about it.
 
 What I've done to make it accessible: pages are built with proper headings and landmarks, so you can navigate by heading or jump straight to the content. Links say where they go. Images carry text descriptions, including the sharing card that social media sites display with my links. Buttons have names that say what they do, and tap targets are sized for fingers, not just cursors. The text is black on white in a plain, readable font, and the layout holds together when you zoom. Every post is also published in a plain Markdown version, linked from each page, for readers who prefer their content without the decoration.
 
