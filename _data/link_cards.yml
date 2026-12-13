@@ -80,3 +80,13 @@ sticky-note-password:
     title: 'Sticky note on monitor provided keys to the company''s kingdom'
     description: 'Don''t leave your credentials out in public, where any visitor can see them.'
     domain: 'theregister.com'
+ai-hackers-breach-government-websites:
+  - url: 'https://www.cnn.com/2026/12/11/politics/chinese-speaking-hackers-ai-breach-80-us-government-websites?cid=external-feeds_iluminar_meta'
+    title: 'Chinese-speaking hackers used AI to breach 80 different US government websites in hours, researchers say'
+    description: 'Chinese-speaking hackers used an AI tool to compromise more than 80 different US government websites in a matter of hours this week.'
+    domain: 'cnn.com'
+voyager-1-turned-off-and-on-again:
+  - url: 'https://www.theregister.com/offbeat/2026/12/13/voyager-1-resumes-talking-to-engineers-after-a-computer-reset/5316115'
+    title: 'Voyager 1 resumes talking to engineers after a computer reset'
+    description: 'Have you tried turning it off and on again? Allow two days for a reply'
+    domain: 'theregister.com'
