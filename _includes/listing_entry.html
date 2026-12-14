@@ -7,18 +7,21 @@
 {% endif %}          </div>
 {% if post.type == "long" %}
           <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
-          <p class="byline">By Seán Reiser · {{ post.date | date: "%B %-d, %Y" }} · {{ post.content | reading_time }}</p>
+{% if post.subtitle %}          <p class="listing-subtitle">{{ post.subtitle | escape }}</p>
+{% endif %}          <p class="byline">By Seán Reiser · {{ post.date | date: "%B %-d, %Y" }} · {{ post.content | reading_time }}</p>
 {% assign paragraphs = post.content | split: "</p>" %}
 {{ paragraphs[0] | strip }}</p>
           <div class="listing-hidden" id="{{ post.slug }}-more" hidden>
 {% for para in paragraphs offset: 1 %}{% assign trimmed = para | strip %}{% if trimmed != "" %}{% if forloop.first %}{{ para | strip | replace_first: "<p>", '<p tabindex="-1">' }}{% else %}{{ para | strip }}{% endif %}</p>
-{% endif %}{% endfor %}          </div>
+{% endif %}{% endfor %}{% if post.tags contains "AI tips" %}{% include ai_tips_closing_note.html heading="h4" %}
+{% endif %}          </div>
           <button type="button" class="btn-continue" aria-expanded="false" aria-controls="{{ post.slug }}-more" data-toggle-target="{{ post.slug }}-more"><span class="btn-continue-label">Continue reading</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
 {% include share_button.html post=post %}
 {% else %}
           <p class="post-date">{{ post.date | date: "%B %-d, %Y" }}</p>
 {{ post.content }}
-{% include link_cards.html post=post %}
+{% if post.tags contains "AI tips" %}{% include ai_tips_closing_note.html heading="h4" %}
+{% endif %}{% include link_cards.html post=post %}
 {% include share_button.html post=post %}
 {% endif %}
         </article>

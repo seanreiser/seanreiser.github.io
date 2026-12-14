@@ -17,7 +17,9 @@ layout: null
       <guid isPermaLink="true">{{ site.url }}{{ post.url }}</guid>
       <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
 {% if post.type == "long" %}
-      <description><![CDATA[{{ post.content | strip_newlines }}]]></description>
+      <description><![CDATA[{% if post.subtitle %}<p><em>{{ post.subtitle | escape }}</em></p>{% endif %}{{ post.content | strip_newlines }}{% if post.tags contains "AI tips" %}{% capture ai_tips_note %}{% include ai_tips_closing_note.html heading="h2" %}{% endcapture %}{{ ai_tips_note | strip_newlines }}{% endif %}]]></description>
+{% elsif post.tags contains "AI tips" %}
+      <description><![CDATA[{{ post.content | strip_newlines }}{% capture ai_tips_note %}{% include ai_tips_closing_note.html heading="h2" %}{% endcapture %}{{ ai_tips_note | strip_newlines }}]]></description>
 {% else %}
       <description>{{ post.content | plain_text_full | xml_escape }}</description>
 {% endif %}

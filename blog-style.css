@@ -15,8 +15,9 @@
   - Deep Navy #003E66 — hover and pressed states elsewhere on the page.
   - Light Blue #53B0EB — in the palette, but not used
     anywhere on the page.
-  - Pale Blue #E6F2F9 — the pinned listing-entry background (a 10%
-    tint of Primary Blue). Black text on it is well above AA.
+  - Pale Blue #E6F2F9 — the pinned listing-entry background and the
+    AI tips closing-note background (a 10% tint of Primary Blue).
+    Black text on it is well above AA.
 
   Other colours for reference:
   - Deep Red #8B1E2D — the masthead "i" and the email icons (hover #5E1220).
@@ -42,7 +43,7 @@
   --blue-light-navy: #0D7DC1;
   --blue-deep-navy: #003E66;
   --blue-light: #53B0EB; /* in the palette; not used on the page */
-  --blue-pale: #E6F2F9; /* pinned listing-entry background; 10% tint of Primary Blue */
+  --blue-pale: #E6F2F9; /* pinned entries and AI tips note; 10% tint of Primary Blue */
   --red-deep: #8B1E2D;
   --red-deep-hover: #5E1220;
   --text-black: #000000;
@@ -376,6 +377,44 @@ h6 {
 .byline {
   color: var(--text-muted);
   margin-bottom: 1rem;
+}
+
+/* Optional article subtitle (front-matter subtitle, Dec 14, 2026).
+   A paragraph, not a heading, so it stays out of the heading outline. */
+.article-subtitle {
+  font-size: 1.25rem;
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--blue-navy);
+  margin: 0.35rem 0 0.75rem;
+}
+
+.listing-subtitle {
+  font-size: 1.08rem;
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--blue-navy);
+  margin: 0.25rem 0 0.5rem;
+}
+
+/* AI tips closing note: quiet callout, distinct from blockquoted
+   prompts and from advertising. Normal text size for readability. */
+.ai-tips-closing-note {
+  background: var(--blue-pale);
+  border-left: 4px solid var(--blue-primary);
+  border-radius: 0.375rem;
+  color: var(--text-black);
+  margin: 2rem 0 1rem;
+  padding: 1rem 1.25rem 0.25rem;
+}
+
+.ai-tips-closing-note h2,
+.ai-tips-closing-note h4 {
+  margin-top: 0;
+}
+
+.ai-tips-closing-note p {
+  margin-bottom: 0.85rem;
 }
 
 blockquote {

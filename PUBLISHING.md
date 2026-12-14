@@ -17,6 +17,7 @@ them. There is no separate article list: everything derives from
    ```yaml
    ---
    title: "The Post Title"
+   subtitle: "Optional deck under the title"
    date: 2026-12-11 12:00:00 -0500
    type: long
    tags: [privacy, encryption]
@@ -36,6 +37,22 @@ them. There is no separate article list: everything derives from
    description: "First paragraph of the post."
    ---
    ```
+
+   `subtitle` is optional and long-post only. It is metadata, not a
+   first body paragraph: the article page shows it under the title,
+   the listing shows title, subtitle, then the first real paragraph
+   before Continue reading, and the Markdown twin and both RSS feeds
+   carry it before the body. It is not the meta description; keep
+   `description` separate. Structured data exposes it as
+   `alternativeHeadline`.
+
+   Articles tagged `AI tips` automatically get the "Support these AI
+   tips" closing note after the body on the article page, in the
+   expanded listing, in the Markdown twin and Markdown home page, and
+   in both RSS feeds. The HTML wording lives in
+   `_includes/ai_tips_closing_note.html`; the Markdown builder carries
+   the matching Markdown wording. Update both if the referral offer
+   changes.
 
    The slug in the filename becomes the address:
    `/YYYY/MM/DD/<slug>.html` and the `.md` twin beside it. Ask Seán
@@ -76,6 +93,13 @@ them. There is no separate article list: everything derives from
    `.md` twin, both feeds, archives. When the 11th post published,
    page 2 appeared for the first time — that check is done; the next
    pagination milestone is page 3 at the 21st post.
+
+## Versioning (decided Dec 14, 2026)
+
+The footer version comes from `site_version` in `_config.yml`.
+Increment the minor version for each code release (V 11.1, V 11.2,
+and so on), not for content-only pushes. A combined code change
+that touches both repositories increments once.
 
 ## Meta descriptions (decided Dec 12, 2026)
 
