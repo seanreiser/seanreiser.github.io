@@ -42,6 +42,22 @@
 <meta property="article:tag" content="{{ tag | escape }}">
 {%- endfor %}
 {%- endif %}
+{%- if page.type %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ meta_desc | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "author": { "@type": "Person", "name": "Seán Reiser", "url": "{{ site.url }}/about.html" },
+  "publisher": { "@type": "Person", "name": "Seán Reiser" },
+  "mainEntityOfPage": "{{ site.url }}{{ page.url }}",
+  "image": "{{ site.url }}/og-image-wordmark.png"{% if page.tags %},
+  "keywords": {{ page.tags | join: ", " | jsonify }}{% endif %}
+}
+</script>
+{%- endif %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ meta_title | escape }}">
 <meta name="twitter:description" content="{{ meta_desc | escape }}">
