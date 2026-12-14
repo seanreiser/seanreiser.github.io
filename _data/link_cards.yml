@@ -90,3 +90,10 @@ voyager-1-turned-off-and-on-again:
     title: 'Voyager 1 resumes talking to engineers after a computer reset'
     description: 'Have you tried turning it off and on again? Allow two days for a reply'
     domain: 'theregister.com'
+
+openai-skydive-and-accessibility:
+  - url: 'https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/'
+    image: 'https://the-decoder.com/wp-content/uploads/2026/12/openai_skydive-1200x678.png'
+    title: 'OpenAI launches Skydive to let ChatGPT control computers via live video'
+    description: 'OpenAI''s new "Skydive" adds much faster computer use to the ChatGPT app for macOS. Instead of analyzing one screenshot at a time, the AI watches a live feed of the screen.'
+    domain: 'the-decoder.com'
