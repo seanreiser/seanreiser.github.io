@@ -14,7 +14,7 @@ layout: default
 {% endif %}          <p class="byline">By Seán Reiser · {{ page.date | date: "%B %-d, %Y" }} · {{ page.content | reading_time }}</p>
 {{ content }}
 {% if page.tags contains "AI tips" %}{% include ai_tips_closing_note.html heading="h2" %}
-{% endif %}        </article>
+{% endif %}{% include post_topics.html %}        </article>
 {% else %}
         <nav aria-label="Breadcrumb">
           <ol class="breadcrumb">
@@ -31,6 +31,6 @@ layout: default
 {% if page.tags contains "AI tips" %}{% include ai_tips_closing_note.html heading="h2" %}
 {% endif %}{% include link_cards.html post=page %}
         </div>
-        <p class="permalink-line">Permalink: <a href="{{ page.url }}">seanreiser.com{{ page.url | replace: ".html", "" }}</a> — this address never moves.</p>
+{% include post_topics.html %}        <p class="permalink-line">Permalink: <a href="{{ page.url }}">seanreiser.com{{ page.url | replace: ".html", "" }}</a> — this address never moves.</p>
         <p><a href="/index.html">← Back to latest posts</a></p>
 {% endif %}

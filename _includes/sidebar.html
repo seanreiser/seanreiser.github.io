@@ -2,13 +2,13 @@
 {% unless page.hide_share_box %}{% include share_box.html %}{% endunless %}
 {% unless page.hide_about_box %}
         <section aria-labelledby="about-heading">
-          <h2 id="about-heading">About Seán</h2>
-          <p class="about-bio">Seán Reiser, 57, is a technologist and the author of this blog. He has worked in IT for over 35 years, building and maintaining more than 150 Drupal sites, and has worked for PBS, Queens Library, Pfizer, Chase, Citigroup, and the Markle Foundation. He has written applications for DOS, Linux, and the web, in Clipper, PHP, JavaScript, and Drupal. He writes about RSS, artificial intelligence, blind technology, and accessibility, and about losing his sight to a retinal detachment recently. He lives in Flushing, New York, follows the Yankees, and reads science fiction.</p>
+          <h2 id="about-heading"><i class="fa-solid fa-fw fa-user-secret" aria-hidden="true"></i> About Seán</h2>
+          <p class="about-bio">Seán Reiser, 57, is a blind technologist and the author of this blog. He has worked in IT for over 35 years, building and maintaining more than 150 Drupal sites, and has worked for PBS, Queens Library, Pfizer, Chase, Citigroup, and the Markle Foundation. He has written applications for DOS, Linux, and the web, in Clipper, PHP, JavaScript, and Drupal. He writes about RSS, artificial intelligence, blind technology, and accessibility, and about losing his sight to a retinal detachment recently. He lives in Flushing, New York, follows the Yankees, and reads science fiction.</p>
           <p class="about-more"><a href="/about.html">More about Seán</a></p>
         </section>
 {% endunless %}
         <section aria-labelledby="recent-heading">
-          <h2 id="recent-heading">Recent articles</h2>
+          <h2 id="recent-heading"><i class="fa-solid fa-fw fa-newspaper" aria-hidden="true"></i> Recent articles</h2>
           <ul class="recent-list">
 {% for post in site.posts limit: 10 %}
 {% if post.type == "long" %}
@@ -19,8 +19,19 @@
 {% endfor %}
           </ul>
         </section>
+        <section aria-labelledby="topics-heading">
+          <h2 id="topics-heading"><i class="fa-solid fa-fw fa-layer-group" aria-hidden="true"></i> Topics</h2>
+          <ul class="archives-list">
+{% for tag in site.data.topics.featured %}
+{% assign first = tag | slice: 0 %}{% assign rest = tag | slice: 1, 99 %}{% assign label = first | upcase | append: rest %}
+{% assign meta = site.data.topics.meta[tag] %}
+            <li><a href="/topics/{{ tag | slugify }}.html">{{ meta.title | default: label }}</a> · {{ site.topic_counts[tag] }} {% if site.topic_counts[tag] == 1 %}post{% else %}posts{% endif %}</li>
+{% endfor %}
+            <li><a href="/topics.html">All topics</a></li>
+          </ul>
+        </section>
         <section aria-labelledby="archives-heading">
-          <h2 id="archives-heading">Archives</h2>
+          <h2 id="archives-heading"><i class="fa-solid fa-fw fa-box-archive" aria-hidden="true"></i> Archives</h2>
           <ul class="archives-list">
 {% assign month_groups = site.posts | group_by_exp: "post", "post.date | date: '%Y-%m'" %}
 {% for group in month_groups limit: 5 %}
