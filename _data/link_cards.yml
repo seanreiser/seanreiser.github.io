@@ -97,3 +97,10 @@ openai-skydive-and-accessibility:
     title: 'OpenAI launches Skydive to let ChatGPT control computers via live video'
     description: 'OpenAI''s new "Skydive" adds much faster computer use to the ChatGPT app for macOS. Instead of analyzing one screenshot at a time, the AI watches a live feed of the screen.'
     domain: 'the-decoder.com'
+
+delegation-becomes-dependence:
+  - url: 'https://openai.com/index/preserving-human-understanding/'
+    image: 'https://images.ctfassets.net/kftzwdyauwt9/5hNEV9qo2B6yt59RS3AYGq/1d0ce408f0ac9c8bab9de60362c1344b/preserving-human-understanding-social.png?w=1600&h=900&fit=fill'
+    title: 'Preserving human understanding in the age of superintelligence'
+    description: 'OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.'
+    domain: 'openai.com'
