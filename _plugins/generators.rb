@@ -100,26 +100,47 @@ module BlogGenerators
     safe true
     priority :low
 
+    # Enabled topics: featured (always) plus any tag on at least
+    # `minimum` published posts. Data lives in _data/topics.json so
+    # the Markdown builder reads the same source.
     def generate(site)
-      Array(site.config["topic_pages"]).each do |tag|
-        tag = tag.to_s.strip
-        next if tag.empty?
+      data = site.data["topics"] || {}
+      featured = Array(data["featured"]).map { |t| t.to_s.strip }.reject(&:empty?)
+      minimum = (data["minimum"] || 3).to_i
+      meta = data["meta"] || {}
+      counts = Hash.new(0)
+      site.posts.docs.each do |post|
+        Array(post.data["tags"]).each { |tag| counts[tag.to_s] += 1 }
+      end
+      enabled = (featured + counts.select { |_, n| n >= minimum }.keys).uniq
+      site.config["enabled_topics"] = enabled
+      site.config["topic_counts"] = counts
 
+      enabled.each do |tag|
         slug = Jekyll::Utils.slugify(tag)
-        # Heading form of the tag: first letter capitalised, the rest
-        # as written ("smart glasses" -> "Smart glasses").
         label = tag[0].upcase + tag[1..]
+        info = meta[tag] || {}
         page = Jekyll::PageWithoutAFile.new(site, site.source, "topics", "#{slug}.html")
         page.data["layout"] = "topic"
-        page.data["title"] = label
+        page.data["title"] = info["title"] || label
         page.data["description"] = "Posts about #{tag}."
         page.data["topic_tag"] = tag
-        page.data["topic_label"] = label
+        page.data["topic_label"] = info["title"] || label
+        page.data["topic_intro"] = info["intro"]
         page.data["md_path"] = "/topics/#{slug}.md"
-        page.data["share_title"] = label
+        page.data["share_title"] = info["title"] || label
         page.content = ""
         site.pages << page
       end
+
+      index = Jekyll::PageWithoutAFile.new(site, site.source, "", "topics.html")
+      index.data["layout"] = "topics_index"
+      index.data["title"] = "Topics"
+      index.data["description"] = "Topics Seán Reiser writes about."
+      index.data["md_path"] = "/topics.md"
+      index.data["share_title"] = "Topics"
+      index.content = ""
+      site.pages << index
     end
   end
 end

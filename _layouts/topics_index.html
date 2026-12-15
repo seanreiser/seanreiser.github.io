@@ -1,0 +1,28 @@
+---
+layout: default
+---
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Topics</li>
+          </ol>
+        </nav>
+        <article class="article-body">
+          <h1>Topics</h1>
+          <ul class="archives-list">
+{% assign sorted = site.enabled_topics | sort %}
+{% assign by_count = "" | split: "" %}
+{% for tag in sorted %}
+{% assign entry = site.topic_counts[tag] | prepend: "0000" | slice: -4, 4 | append: "|" | append: tag %}
+{% assign by_count = by_count | push: entry %}
+{% endfor %}
+{% assign by_count = by_count | sort | reverse %}
+{% for entry in by_count %}
+{% assign tag = entry | split: "|" | last %}
+{% assign first = tag | slice: 0 %}{% assign rest = tag | slice: 1, 99 %}{% assign label = first | upcase | append: rest %}
+{% assign meta = site.data.topics.meta[tag] %}
+            <li><a href="/topics/{{ tag | slugify }}.html">{{ meta.title | default: label }}</a> · {{ site.topic_counts[tag] }} {% if site.topic_counts[tag] == 1 %}post{% else %}posts{% endif %}</li>
+{% endfor %}
+          </ul>
+        </article>
+        <p><a href="/index.html">← Back to latest posts</a></p>

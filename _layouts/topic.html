@@ -9,7 +9,8 @@ layout: default
         </nav>
         <article class="article-body">
           <h1>{{ page.topic_label }}</h1>
-          <ul class="recent-list">
+{% if page.topic_intro %}          <p>{{ page.topic_intro }}</p>
+{% endif %}          <ul class="recent-list">
 {% for post in site.posts %}
 {% if post.tags contains page.topic_tag %}
 {% if post.type == "long" %}
