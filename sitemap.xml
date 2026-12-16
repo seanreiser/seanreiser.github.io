@@ -17,4 +17,12 @@ permalink: /sitemap.xml
   </url>
 {%- endif %}
 {%- endfor %}
+{%- for tag in site.enabled_topics %}
+  <url>
+    <loc>{{ site.url }}/topics/{{ tag | slugify }}.html</loc>
+  </url>
+{%- endfor %}
+  <url>
+    <loc>{{ site.url }}/topics.html</loc>
+  </url>
 </urlset>
