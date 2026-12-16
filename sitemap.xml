@@ -25,4 +25,16 @@ permalink: /sitemap.xml
   <url>
     <loc>{{ site.url }}/topics.html</loc>
   </url>
+  <url>
+    <loc>{{ site.url }}/</loc>
+  </url>
+  <url>
+    <loc>{{ site.url }}/archives.html</loc>
+  </url>
+{%- assign month_groups = site.posts | group_by_exp: "post", "post.date | date: '%Y-%m'" %}
+{%- for group in month_groups %}
+  <url>
+    <loc>{{ site.url }}/archives/{{ group.name }}.html</loc>
+  </url>
+{%- endfor %}
 </urlset>
