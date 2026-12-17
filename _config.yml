@@ -8,7 +8,7 @@ share_base: https://seanreiser.com
 author: Seán Reiser
 # Footer version. Increment the minor version for each code release,
 # not for content-only pushes (Seán, Dec 14, 2026).
-site_version: "11.3"
+site_version: "11.4"
 timezone: America/New_York
 # Topic pages are generated from tags, one page per tag listed here
 # (/topics/<slug>.html plus its .md twin). Enabling a topic is adding
