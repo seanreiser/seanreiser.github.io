@@ -1,0 +1,24 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI for Dreamers… - {{ site.title | xml_escape }}</title>
+    <link>{{ site.url }}/topics/ai-tips.html</link>
+    <description>Practical AI tips for non-technical people, from {{ site.title | xml_escape }}. If you can describe what you want in plain words, these are for you.</description>
+    <language>en-us</language>
+    <atom:link href="{{ site.url }}/ai-tips.xml" rel="self" type="application/rss+xml" />
+{% for post in site.posts %}
+{% if post.tags contains "AI tips" %}
+    <item>
+      <title>{{ post.title | xml_escape }}</title>
+      <link>{{ site.url }}{{ post.url }}</link>
+      <guid isPermaLink="true">{{ site.url }}{{ post.url }}</guid>
+      <pubDate>{{ post.date | date_to_rfc822 }}</pubDate>
+      <description><![CDATA[{% if post.subtitle %}<p><em>{{ post.subtitle | escape }}</em></p>{% endif %}{{ post.content | strip_newlines }}{% capture ai_tips_note %}{% include ai_tips_closing_note.html heading="h2" %}{% endcapture %}{{ ai_tips_note | strip_newlines }}]]></description>
+    </item>
+{% endif %}
+{% endfor %}
+  </channel>
+</rss>

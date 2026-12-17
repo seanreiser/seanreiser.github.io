@@ -10,6 +10,7 @@ layout: default
         <article class="article-body">
           <h1>{{ page.topic_label }}</h1>
 {% if page.topic_intro %}          <p>{{ page.topic_intro }}</p>
+{% endif %}{% if page.topic_tag == "AI tips" %}          <p><a href="/ai-tips.xml">Subscribe to just these tips</a> with the series RSS feed.</p>
 {% endif %}          <ul class="recent-list">
 {% assign listed = page.topic_posts | default: site.posts %}
 {% for post in listed %}
