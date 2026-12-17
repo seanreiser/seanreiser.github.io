@@ -4,6 +4,10 @@ date: 2026-12-21 09:00:00 -0500
 type: long
 tags: [AI, AI tips]
 description: "Forms are where the web stops being polite, and the walking from box to box is exactly the part worth handing to an AI agent."
+series_name: "AI for Dreamers…"
+series_url: "/topics/ai-tips.html"
+series_prev_title: "AI Tip: Let Your AI Check the Event Listings"
+series_prev_url: "/2026/12/18/ai-tip-let-your-ai-check-the-event-listings.html"
 ---
 Forms are where the web stops being polite. A form is a row of boxes that may or may not be labeled in a way a screen reader can announce, dropdowns that behave differently from the last site's dropdowns, required fields that only confess to being required after you submit, and error messages that appear somewhere on the page, possibly nowhere near the field that caused them. None of it is hard exactly. All of it is fiddly, and fiddly is where mistakes move in, a wrong date, a transposed digit in a phone number, a signup that went through twice or not at all. It does not matter what the form is for. Registering for a workshop, joining a mailing list, applying for a service, answering a survey, filing a public comment, changing an address, returning something you bought. The shape is always the same, and so is the irritation. The information the form wants is almost always information you have already given your AI agent or can give it once. The walking from box to box is the part worth handing over.
 

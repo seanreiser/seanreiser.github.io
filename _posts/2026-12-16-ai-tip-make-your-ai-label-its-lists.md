@@ -4,6 +4,10 @@ date: 2026-12-16 09:00:00 -0500
 type: long
 tags: [AI, AI tips]
 description: "One of the first standing rules I gave my AI agent, back in October, was about lists, because lists are where a conversation with an AI can quietly become hard work."
+series_name: "AI for Dreamers…"
+series_url: "/topics/ai-tips.html"
+series_prev_title: "How to Train Your Muse"
+series_prev_url: "/2026/12/14/how-to-train-your-muse.html"
 ---
 One of the first standing rules I gave my AI agent, back in October, was about lists, because lists are where a conversation with an AI can quietly become hard work. The AI gives you five options, or five recommendations, or five steps, and then you want to ask about one of them, and suddenly you are describing it back instead of just talking about it. You end up saying things like "the second one, the one about the museum," and hoping the AI picks the right one, and if you are listening with a screen reader instead of looking at a screen, going back to check exactly how that item was worded is even more of a chore. It is a small friction, but it shows up constantly, because an AI answers in lists all the time.
 
