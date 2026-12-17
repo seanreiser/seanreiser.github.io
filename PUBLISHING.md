@@ -172,3 +172,7 @@ undecided, so only hand-picked tags are enabled for now.
    versions, correction "which of course it did" applied). He wants
    it posted then; publishing needs his approval taps. Set the
    reminder when the launch date is known.
+
+## Cross-linking rule (Dec 17, 2026)
+
+When posting a new tip, check earlier tips for appropriate hyperlink opportunities in both directions: places in the new tip that should link back to earlier tips, and places in earlier tips that preview a concept the new tip now covers. Alert Seán to the candidates so they can be included on the fly, in the same push where possible. Never link to a future-dated post before it is verified live.
