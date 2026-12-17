@@ -1148,5 +1148,5 @@ blockquote cite {
 .series-nav-next { flex: 1; text-align: right; }
 @media (max-width: 576px) {
   .series-nav { flex-direction: column; align-items: stretch; }
-  .series-nav-prev, .series-nav-center, .series-nav-next { text-align: left; }
+  .series-nav-prev, .series-nav-center, .series-nav-next { text-align: center; }
 }
