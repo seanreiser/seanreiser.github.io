@@ -20,7 +20,7 @@ layout: default
 {% for entry in by_count %}
 {% assign tag = entry | split: "|" | last %}
 {% assign first = tag | slice: 0 %}{% assign rest = tag | slice: 1, 99 %}{% assign label = first | upcase | append: rest %}
-{% assign meta = site.data.topics.meta[tag] %}
+{% assign meta = site.topic_meta[tag] %}
             <li><a href="/topics/{{ tag | slugify }}.html">{{ meta.title | default: label }}</a> · {{ site.topic_counts[tag] }} {% if site.topic_counts[tag] == 1 %}post{% else %}posts{% endif %}</li>
 {% endfor %}
           </ul>

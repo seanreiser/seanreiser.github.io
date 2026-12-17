@@ -5,10 +5,6 @@ date: 2026-12-14 13:13:00 -0500
 type: long
 tags: [AI, AI tips, Muse, Facebook, writing, editing, privacy]
 description: "Teach Muse your interests and writing voice from your Facebook history, correct what it gets wrong, and use it as an editor, not a ghostwriter."
-series_name: "AI for Dreamers…"
-series_url: "/topics/ai-tips.html"
-series_next_title: "AI Tip: Make Your AI Label Its Lists"
-series_next_url: "/2026/12/16/ai-tip-make-your-ai-label-its-lists.html"
 ---
 A new AI assistant starts out knowing almost nothing about you, which is strange for something supposed to help you write, recommend things you might care about, and understand half an instruction. Facebook already has years of evidence: the groups you joined, the posts you wrote, and the items you saved. I decided to put that history to work, not to train Muse to write instead of me, but to train it to recognize my interests and my voice well enough to help me draft, edit, assess tone, and tell me when something I have written no longer sounds like me.
 

@@ -1,3 +1,11 @@
+# Series table of contents: series.opml in the source root is the
+# authored outline of series/topic branches, their titles, intros,
+# sort behavior, and article reading order. It is distinct from the
+# generated BonBon calendar at .well-known/toc.opml, which is never
+# edited by hand. Future-dated outline entries are skipped until
+# their posts publish, so navigation never links to a 404; an
+# outline slug with no post file fails the build loudly.
+#
 # Generators: listing pagination pages (page2, page3, ...), the
 # monthly archive pages, and topic pages. Everything derives from the
 # posts themselves; there is no separate article list to drift.
@@ -39,6 +47,83 @@ module BlogGenerators
     remaining = others.length - first_capacity
     extra = remaining.positive? ? (remaining.to_f / PER_PAGE).ceil : 0
     1 + extra
+  end
+
+
+  # Parse series.opml into branches keyed by tag. Each branch:
+  # title, intro, sort, url, and ordered published post docs.
+  def self.series_outline(site)
+    require "rexml/document"
+    path = File.join(site.source, "series.opml")
+    return {} unless File.file?(path)
+
+    by_slug = {}
+    site.posts.docs.each do |post|
+      slug = File.basename(post.path, ".md").sub(/\A\d{4}-\d{2}-\d{2}-/, "")
+      by_slug[slug] = post
+    end
+    # Slugs of every post file, including future-dated ones Jekyll
+    # holds back, so a queued post is skipped quietly while a typo
+    # still fails the build.
+    known = Dir.glob(File.join(site.source, "_posts", "*.md")).map do |file|
+      File.basename(file, ".md").sub(/\A\d{4}-\d{2}-\d{2}-/, "")
+    end
+
+    doc = REXML::Document.new(File.read(path))
+    branches = {}
+    doc.elements.each("opml/body/outline") do |node|
+      tag = node.attributes["tag"].to_s.strip
+      next if tag.empty?
+
+      intro = nil
+      posts = []
+      node.elements.each("outline") do |child|
+        if child.attributes["type"] == "description"
+          intro = child.attributes["text"].to_s.strip
+          next
+        end
+        slug = child.attributes["slug"].to_s.strip
+        next if slug.empty?
+        unless known.include?(slug)
+          raise "series.opml: no post file for slug #{slug.inspect} " \
+                "in branch #{tag.inspect}"
+        end
+        post = by_slug[slug]
+        posts << post if post && post.date <= site.time
+      end
+      branches[tag] = {
+        "title" => node.attributes["text"].to_s.strip,
+        "intro" => intro,
+        "sort" => node.attributes["sort"].to_s.strip,
+        "url" => node.attributes["url"].to_s.strip,
+        "posts" => posts,
+      }
+    end
+    branches
+  end
+
+  # Derive previous/next navigation from the outline. A post in
+  # several branches keeps the first branch as its navigation chain.
+  def self.apply_series_navigation(site, branches)
+    branches.each_value do |branch|
+      posts = branch["posts"]
+      posts.each_with_index do |post, i|
+        next if post.data["series_name"]
+
+        post.data["series_name"] = branch["title"]
+        post.data["series_url"] = branch["url"]
+        if i.positive?
+          prev = posts[i - 1]
+          post.data["series_prev_title"] = prev.data["title"]
+          post.data["series_prev_url"] = prev.url
+        end
+        if i < posts.length - 1
+          nxt = posts[i + 1]
+          post.data["series_next_title"] = nxt.data["title"]
+          post.data["series_next_url"] = nxt.url
+        end
+      end
+    end
   end
 
   class PaginationGenerator < Jekyll::Generator
@@ -107,7 +192,11 @@ module BlogGenerators
       data = site.data["topics"] || {}
       featured = Array(data["featured"]).map { |t| t.to_s.strip }.reject(&:empty?)
       minimum = (data["minimum"] || 3).to_i
-      meta = data["meta"] || {}
+      branches = BlogGenerators.series_outline(site)
+      BlogGenerators.apply_series_navigation(site, branches)
+      site.config["topic_meta"] = branches.transform_values do |b|
+        { "title" => b["title"], "intro" => b["intro"] }
+      end
       counts = Hash.new(0)
       site.posts.docs.each do |post|
         Array(post.data["tags"]).each { |tag| counts[tag.to_s] += 1 }
@@ -119,7 +208,8 @@ module BlogGenerators
       enabled.each do |tag|
         slug = Jekyll::Utils.slugify(tag)
         label = tag[0].upcase + tag[1..]
-        info = meta[tag] || {}
+        branch = branches[tag]
+        info = branch ? { "title" => branch["title"], "intro" => branch["intro"] } : {}
         page = Jekyll::PageWithoutAFile.new(site, site.source, "topics", "#{slug}.html")
         page.data["layout"] = "topic"
         page.data["title"] = info["title"] || label
@@ -127,6 +217,7 @@ module BlogGenerators
         page.data["topic_tag"] = tag
         page.data["topic_label"] = info["title"] || label
         page.data["topic_intro"] = info["intro"]
+        page.data["topic_posts"] = branch["posts"] if branch
         page.data["md_path"] = "/topics/#{slug}.md"
         page.data["share_title"] = info["title"] || label
         page.content = ""

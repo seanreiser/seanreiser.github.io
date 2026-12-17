@@ -4,10 +4,6 @@ date: 2026-12-18 09:00:00 -0500
 type: long
 tags: [AI, AI tips]
 description: "One of the most useful jobs I have handed my AI agent is also one of the dullest, which is checking websites to see what is on."
-series_name: "AI for Dreamers…"
-series_url: "/topics/ai-tips.html"
-series_prev_title: "AI Tip: Make Your AI Label Its Lists"
-series_prev_url: "/2026/12/16/ai-tip-make-your-ai-label-its-lists.html"
 ---
 One of the most useful jobs I have handed my AI agent is also one of the dullest, which is checking websites to see what is on. There are places I care about that run programs I would actually go to, and every one of them keeps its own calendar on its own website, in its own format, and none of them will ever agree to just tell me when something new appears. Checking them all by hand means opening page after page, most of which have not changed since the last time I looked, and if you are listening with a screen reader, every one of those pages is a long walk past menus and banners before you reach the one line you came for. So I stopped doing the walking myself.
 
