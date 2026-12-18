@@ -67,15 +67,19 @@
 <meta name="twitter:image:alt" content="The SeanReiser.com wordmark: SeanReiser.com in blue, capital S and R, with the i in Reiser a white lowercase i with a red bottom third on a blue square.">
 </head>
 <body>
-{% include header.html %}
+{% unless page.splash %}{% include header.html %}{% endunless %}
 <main id="main-content">
   <div class="container">
+{% if page.splash %}
+{{ content }}
+{% else %}
     <div class="layout">
       <div class="content">
 {{ content }}
       </div>
 {% unless page.no_sidebar %}{% include sidebar.html %}{% endunless %}
     </div>
+{% endif %}
   </div>
 </main>
 {% include footer.html %}

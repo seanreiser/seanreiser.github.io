@@ -1151,7 +1151,7 @@ blockquote cite {
   .series-nav-prev, .series-nav-center, .series-nav-next { text-align: center; }
 }
 
-/* Landing page (Dec 17, 2026) */
+/* Landing page (Dec 17, 2026); splash conversion Dec 18, 2026 */
 .landing-intro {
   font-size: 1.5rem;
   font-weight: 600;
@@ -1159,17 +1159,32 @@ blockquote cite {
   color: var(--blue-primary);
   margin: 0.5rem 0 1.25rem;
 }
-.landing-photo {
+.page-photo {
   float: left;
-  max-width: 220px;
+  max-width: 200px;
   margin: 0 1.25rem 0.75rem 0;
 }
 @media (max-width: 767.98px) {
-  .landing-photo {
+  .page-photo {
     float: none;
     display: block;
     margin: 0 auto 1rem;
   }
+}
+/* Splash homepage: no masthead or menu, larger text, equal headroom
+   above and below the content (Dec 18, 2026) */
+.landing-splash {
+  padding: 4.5rem 0;
+}
+.landing-splash .landing-intro {
+  font-size: 1.95rem;
+  margin-top: 0;
+}
+.landing-splash .article-body {
+  font-size: 1.378rem;
+}
+.landing-splash .page-photo {
+  max-width: 240px;
 }
 
 /* Menu never wraps (standing rule, Dec 17, 2026) */

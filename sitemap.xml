@@ -11,7 +11,7 @@ permalink: /sitemap.xml
   </url>
 {%- endfor %}
 {%- for page in site.pages %}
-{%- if page.url contains ".html" and page.url != "/404.html" and page.sitemap != false %}
+{%- if page.url contains ".html" and page.url != "/404.html" and page.url != "/blog.html" and page.sitemap != false %}
   <url>
     <loc>{{ site.url }}{{ page.url }}</loc>
   </url>
@@ -27,6 +27,9 @@ permalink: /sitemap.xml
   </url>
   <url>
     <loc>{{ site.url }}/</loc>
+  </url>
+  <url>
+    <loc>{{ site.url }}/blog.html</loc>
   </url>
   <url>
     <loc>{{ site.url }}/archives.html</loc>
