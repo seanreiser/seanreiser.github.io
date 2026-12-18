@@ -47,7 +47,7 @@ layout: default
         <nav class="pager" aria-label="Listing pages">
 {% if listing_page > 1 %}
 {% assign newer_page = listing_page | minus: 1 %}
-          <a href="{% if newer_page == 1 %}/{% else %}/page{{ newer_page }}/{% endif %}">← Newer</a>
+          <a href="{% if newer_page == 1 %}/blog.html{% else %}/blog/page{{ newer_page }}/{% endif %}">← Newer</a>
 {% else %}
           <span class="pager-disabled">← Newer</span>
 {% endif %}
@@ -60,7 +60,7 @@ layout: default
 {% endif %}
 {% endfor %}
 {% if listing_page < total_pages %}
-          <a href="/page{{ listing_page | plus: 1 }}/">Older →</a>
+          <a href="/blog/page{{ listing_page | plus: 1 }}/">Older →</a>
 {% else %}
           <span class="pager-disabled">Older →</span>
 {% endif %}

@@ -133,7 +133,7 @@ module BlogGenerators
     def generate(site)
       total = BlogGenerators.listing_pages(site)
       (2..total).each do |num|
-        page = Jekyll::PageWithoutAFile.new(site, site.source, "page#{num}", "index.html")
+        page = Jekyll::PageWithoutAFile.new(site, site.source, "blog/page#{num}", "index.html")
         page.data["layout"] = "home"
         page.data["listing_page"] = num
         page.data["title"] = "Page #{num}"

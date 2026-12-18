@@ -1150,3 +1150,34 @@ blockquote cite {
   .series-nav { flex-direction: column; align-items: stretch; }
   .series-nav-prev, .series-nav-center, .series-nav-next { text-align: center; }
 }
+
+/* Landing page (Dec 17, 2026) */
+.landing-intro {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--blue-primary);
+  margin: 0.5rem 0 1.25rem;
+}
+.landing-photo {
+  float: left;
+  max-width: 220px;
+  margin: 0 1.25rem 0.75rem 0;
+}
+@media (max-width: 767.98px) {
+  .landing-photo {
+    float: none;
+    display: block;
+    margin: 0 auto 1rem;
+  }
+}
+
+/* Menu never wraps (standing rule, Dec 17, 2026) */
+.menu-bar ul {
+  flex-wrap: nowrap;
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .menu-bar a {
+    padding: 0.7rem 0.6rem;
+  }
+}
