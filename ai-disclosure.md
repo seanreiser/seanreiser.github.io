@@ -37,6 +37,10 @@ When I'm done writing a piece, I ask AI to review it and make sure it stays with
 
 I use AI to work as a CMS: it builds the pages and publishes them. My AI agent does the hands-on work of putting them up on the site, managing the pages, and reading things back to me so I can check them before anything goes live.
 
+### Minor photo editing
+
+Some of the photos on this site are mine, taken back when I could see. Preparing one for the site sometimes means small mechanical edits, such as cropping it, correcting the color, or resizing it to fit the page. My AI agent does that work at my direction. The edits are minor and nothing is added, removed, or generated. The photo stays the photo I took.
+
 ### Summaries for social media
 
 When I share one of my longer articles on a social media site, the site displays a short summary of the article alongside the link, and those sites have strict limits on how long that summary can be. Writing to a character limit is a mechanical job, so my AI agent generates a summary of the article that fits within the site's guidelines, and I read it, edit it, and approve it before anything is posted. A summary written without regard to the limit would just be cut off mid-sentence by the site instead.
