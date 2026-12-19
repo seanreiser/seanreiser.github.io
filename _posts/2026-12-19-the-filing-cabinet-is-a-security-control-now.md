@@ -1,6 +1,6 @@
 ---
 title: "The Filing Cabinet Is a Security Control Now"
-date: 2026-12-19 12:30:00 -0500
+date: 2026-12-19 11:40:00 -0500
 type: short
 tags: [AI, security, ransomware]
 ---
