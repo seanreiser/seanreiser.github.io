@@ -180,3 +180,5 @@ When posting a new tip, check earlier tips for appropriate hyperlink opportuniti
 ## Menu rule (Dec 17, 2026)
 
 The menu must never wrap to a second line. When adding menu items, verify the full menu fits on one line at every width above the 768px hamburger breakpoint; if it would wrap, shorten labels or move the breakpoint before shipping.
+Menu space lever (Dec 17, 2026): if the menu ever needs a little room, drop "Information" and make the item just "Contact" before touching sizes or breakpoint.
+Menu space lever 2 (Dec 18, 2026): Archives can leave the menu if width demands; it is duplicated in the sidebar Archives block on blog pages. Dropping it frees room for functionality beyond the blog, e.g. a portfolio alongside a résumé.
