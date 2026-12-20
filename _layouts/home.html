@@ -33,16 +33,25 @@ layout: default
 {% assign showing_to = showing_from | plus: 9 %}
 {% if showing_to > total_posts %}{% assign showing_to = total_posts %}{% endif %}
 {% endif %}
-        <h1 class="visually-hidden">All posts</h1>
-        <h2>Latest posts</h2>
+        <h1>Latest posts</h1>
         <p class="status-line">Showing posts {{ showing_from }} to {{ showing_to }} of {{ total_posts }} — 10 per page.</p>
 {% if listing_page == 1 %}
 {% for post in pinned_posts %}
 {% include listing_entry.html post=post pinned=true %}
 {% endfor %}
 {% endif %}
+{% assign current_day = "" %}
+{% if offset > 0 %}{% assign prev_index = offset | minus: 1 %}{% assign prev_post = other_posts[prev_index] %}{% assign prev_day = prev_post.date | date: "%Y-%m-%d" %}{% endif %}
 {% for post in other_posts offset: offset limit: limit %}
-{% include listing_entry.html post=post %}
+{% assign post_day = post.date | date: "%Y-%m-%d" %}
+{% if post_day != current_day %}
+{% assign current_day = post_day %}
+{% assign continued = false %}{% if forloop.first and post_day == prev_day %}{% assign continued = true %}{% endif %}
+        <h2 class="day-group-heading"><a href="{{ post.date | date: "/%Y/%m/%d/" }}">{{ post.date | date: "%A, %B %-d, %Y" }}</a>{% if continued %} <span class="day-continued">(continued)</span>{% endif %}</h2>
+{% unless continued %}{% assign day_entry = site.data.day_notes[post_day] %}{% if day_entry.subhead %}        <p class="day-subhead">{{ day_entry.subhead }}</p>
+{% endif %}{% if day_entry.note %}        <div class="article-body day-note">{{ day_entry.note | markdownify }}</div>
+{% endif %}{% endunless %}{% endif %}
+{% include listing_entry.html post=post hide_date=true %}
 {% endfor %}
         <nav class="pager" aria-label="Listing pages">
 {% if listing_page > 1 %}

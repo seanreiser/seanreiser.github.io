@@ -1210,3 +1210,9 @@ blockquote cite {
 .day-nav-prev { order: 1; }
 .day-title { order: 2; }
 .day-nav-next { order: 3; }
+.day-group-heading { color: var(--blue-navy, #064771); margin-top: 2.5rem; border-bottom: 2px solid var(--blue-primary); padding-bottom: .35rem; }
+.day-group-heading a { color: inherit; text-decoration: none; }
+.day-group-heading a:hover { text-decoration: underline; }
+.day-continued { font-size: .7em; font-weight: normal; }
+.day-note { border-left: 4px solid var(--blue-pale, #E6F2F9); padding-left: 1rem; margin-bottom: 1.5rem; }
+.day-nav-all { order: 2; text-align: center; }

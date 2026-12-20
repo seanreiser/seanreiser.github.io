@@ -204,6 +204,17 @@ module BlogGenerators
         site.pages << page
       end
 
+      # /today redirects to the most recent day page (Dec 20, 2026).
+      if sorted_days.any?
+        ty, tm, td = sorted_days.last
+        today_page = Jekyll::PageWithoutAFile.new(site, site.source, "today", "index.html")
+        today_page.data["layout"] = "redirect"
+        today_page.data["redirect_to"] = format("/%04d/%02d/%02d/", ty, tm, td)
+        today_page.data["title"] = "Today"
+        today_page.content = ""
+        site.pages << today_page
+      end
+
       months.each do |(year, month), _posts|
         label = Date.new(year, month, 1).strftime("%B %Y")
         page = Jekyll::PageWithoutAFile.new(site, site.source, "archives", format("%04d-%02d.html", year, month))

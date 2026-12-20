@@ -8,7 +8,7 @@
 {% if post.type == "long" %}
           <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
 {% if post.subtitle %}          <p class="listing-subtitle">{{ post.subtitle | escape }}</p>
-{% endif %}          <p class="byline">By Seán Reiser · {{ post.date | date: "%B %-d, %Y" }} · {{ post.content | reading_time }}</p>
+{% endif %}          <p class="byline">By Seán Reiser{% unless include.hide_date %} · <a href="{{ post.date | date: "/%Y/%m/%d/" }}">{{ post.date | date: "%B %-d, %Y" }}</a>{% endunless %} · {{ post.content | reading_time }}</p>
 {% assign paragraphs = post.content | split: "</p>" %}
 {{ paragraphs[0] | strip }}</p>
           <div class="listing-hidden" id="{{ post.slug }}-more" hidden>
@@ -18,7 +18,7 @@
           <button type="button" class="btn-continue" aria-expanded="false" aria-controls="{{ post.slug }}-more" data-toggle-target="{{ post.slug }}-more"><span class="btn-continue-label">Continue reading</span> <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
 {% include share_button.html post=post %}
 {% else %}
-          <p class="post-date">{{ post.date | date: "%B %-d, %Y" }}</p>
+          {% unless include.hide_date %}<p class="post-date"><a href="{{ post.date | date: "/%Y/%m/%d/" }}">{{ post.date | date: "%B %-d, %Y" }}</a></p>{% endunless %}
 {{ post.content }}
 {% if post.tags contains "AI tips" %}{% include ai_tips_closing_note.html heading="h4" %}
 {% endif %}{% include link_cards.html post=post %}
