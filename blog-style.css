@@ -1206,3 +1206,7 @@ blockquote cite {
 .day-nav-date { display: block; font-size: 0.85rem; font-weight: 400; color: var(--text-muted, #555); }
 .day-title { flex: 1 1 auto; text-align: center; margin: 0; }
 .day-subhead { text-align: center; font-size: 1.25rem; font-style: italic; color: var(--blue-navy, #064771); }
+/* Visual order only: title first in document for screen readers */
+.day-nav-prev { order: 1; }
+.day-title { order: 2; }
+.day-nav-next { order: 3; }
