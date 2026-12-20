@@ -1,6 +1,6 @@
 {% if page.series_name %}        <nav class="series-nav" aria-label="{{ page.series_name }} navigation">
-          <span class="series-nav-prev">{% if page.series_prev_url %}<a href="{{ page.series_prev_url }}"><span aria-hidden="true">←</span> Previous: {{ page.series_prev_title }}</a>{% endif %}</span>
+          <span class="series-nav-prev">{% if page.series_prev_url %}<a href="{{ page.series_prev_url }}"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous: {{ page.series_prev_title }}</a>{% endif %}</span>
           <span class="series-nav-center"><a href="{{ page.series_url }}">All {{ page.series_name }}</a></span>
-          <span class="series-nav-next">{% if page.series_next_url %}<a href="{{ page.series_next_url }}">Next: {{ page.series_next_title }} <span aria-hidden="true">→</span></a>{% endif %}</span>
+          <span class="series-nav-next">{% if page.series_next_url %}<a href="{{ page.series_next_url }}">Next: {{ page.series_next_title }} <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>{% endif %}</span>
         </nav>
 {% endif %}

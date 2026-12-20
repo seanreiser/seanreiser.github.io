@@ -1,0 +1,11 @@
+---
+layout: default
+---
+        <nav class="day-nav" aria-label="Day navigation">
+          <span class="day-nav-prev">{% if page.day_prev_url %}<a href="{{ page.day_prev_url }}" aria-label="Previous day, {{ page.day_prev_label }}"><span class="day-nav-word"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous</span><span class="day-nav-date">{{ page.day_prev_short }}</span></a>{% endif %}</span>
+          <h1 class="day-title">{{ page.day_label }}</h1>
+          <span class="day-nav-next">{% if page.day_next_url %}<a href="{{ page.day_next_url }}" aria-label="Next day, {{ page.day_next_label }}"><span class="day-nav-word">Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></span><span class="day-nav-date">{{ page.day_next_short }}</span></a>{% endif %}</span>
+        </nav>
+{% if page.day_subhead %}        <p class="day-subhead">{{ page.day_subhead }}</p>
+{% endif %}{% if page.day_note %}        <div class="article-body day-note">{{ page.day_note | markdownify }}</div>
+{% endif %}{% for post in page.day_posts %}{% include listing_entry.html post=post %}{% endfor %}

@@ -1196,3 +1196,13 @@ blockquote cite {
     padding: 0.7rem 0.6rem;
   }
 }
+
+/* Day pages (Dec 19, 2026) */
+.day-nav { display: flex; align-items: flex-start; gap: 1rem; }
+.day-nav-prev, .day-nav-next { flex: 0 0 auto; min-width: 5.5rem; }
+.day-nav-next { text-align: right; }
+.day-nav a { text-decoration: none; font-weight: 600; }
+.day-nav-word { display: block; }
+.day-nav-date { display: block; font-size: 0.85rem; font-weight: 400; color: var(--text-muted, #555); }
+.day-title { flex: 1 1 auto; text-align: center; margin: 0; }
+.day-subhead { text-align: center; font-size: 1.25rem; font-style: italic; color: var(--blue-navy, #064771); }

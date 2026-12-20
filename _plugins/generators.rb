@@ -164,6 +164,46 @@ module BlogGenerators
       index.content = ""
       site.pages << index
 
+      # Day pages (Dec 19, 2026): one page per day with posts at
+      # /YYYY/MM/DD/, oldest first, prev/next skipping empty days.
+      days = {}
+      site.posts.docs.each do |post|
+        key = [post.date.year, post.date.month, post.date.day]
+        (days[key] ||= []) << post
+      end
+      sorted_days = days.keys.sort
+      site.config["day_pages"] = sorted_days.map { |(y, m, d)| format("/%04d/%02d/%02d/", y, m, d) }
+      notes = site.data["day_notes"] || {}
+      sorted_days.each_with_index do |(year, month, day), i|
+        date = Date.new(year, month, day)
+        label = date.strftime("%A, %B %-d, %Y")
+        page = Jekyll::PageWithoutAFile.new(site, site.source, format("%04d/%02d/%02d", year, month, day), "index.html")
+        page.data["layout"] = "day"
+        page.data["title"] = label
+        page.data["description"] = "Everything Seán Reiser published on #{label}."
+        page.data["day_label"] = label
+        page.data["day_posts"] = days[[year, month, day]].sort_by(&:date)
+        entry = notes[date.strftime("%Y-%m-%d")] || {}
+        page.data["day_subhead"] = entry["subhead"]
+        page.data["day_note"] = entry["note"]
+        if i.positive?
+          py, pm, pd = sorted_days[i - 1]
+          page.data["day_prev_url"] = format("/%04d/%02d/%02d/", py, pm, pd)
+          page.data["day_prev_label"] = Date.new(py, pm, pd).strftime("%A, %B %-d, %Y")
+          page.data["day_prev_short"] = Date.new(py, pm, pd).strftime("%B %-d")
+        end
+        if i < sorted_days.length - 1
+          ny, nm, nd = sorted_days[i + 1]
+          page.data["day_next_url"] = format("/%04d/%02d/%02d/", ny, nm, nd)
+          page.data["day_next_label"] = Date.new(ny, nm, nd).strftime("%A, %B %-d, %Y")
+          page.data["day_next_short"] = Date.new(ny, nm, nd).strftime("%B %-d")
+        end
+        page.data["md_path"] = format("/%04d/%02d/%02d/index.md", year, month, day)
+        page.data["share_title"] = label
+        page.content = ""
+        site.pages << page
+      end
+
       months.each do |(year, month), _posts|
         label = Date.new(year, month, 1).strftime("%B %Y")
         page = Jekyll::PageWithoutAFile.new(site, site.source, "archives", format("%04d-%02d.html", year, month))
@@ -173,6 +213,11 @@ module BlogGenerators
         page.data["archive_year"] = year
         page.data["archive_month"] = month
         page.data["archive_label"] = label
+        page.data["archive_days"] = sorted_days.select { |(y, m, _d)| y == year && m == month }.reverse.map do |(y, m, d)|
+          { "url" => format("/%04d/%02d/%02d/", y, m, d),
+            "label" => Date.new(y, m, d).strftime("%A, %B %-d, %Y"),
+            "count" => days[[y, m, d]].length }
+        end
         page.data["md_path"] = format("/archives/%04d-%02d.md", year, month)
         page.data["share_title"] = label
         page.content = ""

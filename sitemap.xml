@@ -40,4 +40,9 @@ permalink: /sitemap.xml
     <loc>{{ site.url }}/archives/{{ group.name }}.html</loc>
   </url>
 {%- endfor %}
+{%- for day_url in site.day_pages %}
+  <url>
+    <loc>{{ site.url }}{{ day_url }}</loc>
+  </url>
+{%- endfor %}
 </urlset>
