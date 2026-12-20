@@ -1,7 +1,7 @@
 {%- assign post = include.post -%}
 {%- assign canonical = site.share_base | append: post.url | replace: ".html", "" -%}
 {%- if post.type == "short" -%}
-  {%- assign share_title = post.topic -%}
+  {%- assign share_title = post.title | default: post.topic -%}
   {%- assign share_text = post.content | plain_text -%}
 {%- else -%}
   {%- assign share_title = post.title -%}
