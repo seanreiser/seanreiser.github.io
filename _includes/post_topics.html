@@ -1,5 +1,6 @@
 {% assign linked = "" | split: "" %}
-{% for tag in page.tags %}
+{% assign topic_tags = include.post.tags | default: page.tags %}
+{% for tag in topic_tags %}
 {% if site.enabled_topics contains tag %}
 {% assign linked = linked | push: tag %}
 {% endif %}
