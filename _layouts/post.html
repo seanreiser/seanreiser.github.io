@@ -23,7 +23,7 @@ layout: default
             <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
           </ol>
         </nav>
-        <h1 class="visually-hidden">{{ page.date | date: "%B %-d, %Y" }}: {{ page.topic }}</h1>
+        <h1 class="visually-hidden">{{ page.date | date: "%B %-d, %Y" }}: {{ page.title | default: page.topic }}</h1>
         <h2>Short post</h2>
         <div class="short-post-card">
           <p class="byline">By Seán Reiser · <a href="{{ page.date | date: "/%Y/%m/%d/" }}">{{ page.date | date: "%B %-d, %Y" }}</a></p>
