@@ -2,7 +2,9 @@
   "featured": [
     "AI tips",
     "security",
-    "smart glasses"
+    "encryption",
+    "smart glasses",
+    "accessibility"
   ],
   "minimum": 3
 }
