@@ -1216,3 +1216,32 @@ blockquote cite {
 .day-continued { font-size: .7em; font-weight: normal; }
 .day-note { border-left: 4px solid var(--blue-pale, #E6F2F9); padding-left: 1rem; margin-bottom: 1.5rem; }
 .day-nav-all { order: 2; text-align: center; }
+
+/* Now page (Dec 27, 2026): Font Awesome icon list beside the
+   floated photo. Each item is its own block formatting context
+   (overflow: hidden) so items beside the photo narrow to clear
+   it, icons included, and items below it take the full width.
+   The icon gutter is padding on the item, so wrapped lines hang
+   clear of the icon and never lay on top of it. */
+.content .now-list {
+  margin-left: 0;
+  padding-left: 0;
+}
+.now-list > li {
+  position: relative;
+  overflow: hidden;
+  padding-left: 2.5em;
+  margin-bottom: 0.75rem;
+}
+.now-list .fa-li {
+  left: 0;
+  width: 2em;
+  text-align: center;
+}
+.now-podcasts {
+  margin: 0.35rem 0 0;
+  padding-left: 1.25rem;
+}
+.now-podcasts li {
+  margin-bottom: 0.2rem;
+}
