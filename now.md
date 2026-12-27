@@ -12,7 +12,7 @@ share_title: Now
 Updated December 27, 2026, from Flushing, New York. This page says what I am focused on right now. If we have not talked in a year, this is the short version.
 
 <ul class="fa-ul now-list">
-  <li><span class="fa-li"><i class="fa-solid fa-sunglasses" aria-hidden="true"></i></span>A retinal detachment took my sight a couple of years ago.</li>
+  <li><span class="fa-li"><i class="fa-solid fa-glasses" aria-hidden="true"></i></span>A retinal detachment took my sight a couple of years ago.</li>
   <li><span class="fa-li"><i class="fa-solid fa-kitchen-set" aria-hidden="true"></i></span>Vision rehabilitation therapy and daily living skills. The kitchen, the laundry, the ordinary machinery of a day, relearned without sight. It is slower than I want it to be and more useful than I expected, and most weeks it takes more of me than anything on a screen.</li>
   <li><span class="fa-li"><i class="fa-solid fa-person-walking-with-cane" aria-hidden="true"></i></span>Orientation and mobility training. Cane work, street crossings, routes I used to walk without thinking.</li>
   <li><span class="fa-li"><i class="fa-solid fa-gears" aria-hidden="true"></i></span>Figuring out, in public, what a technologist does next when he cannot see the screen. I am a software engineer on sabbatical, over thirty-five years in IT.</li>
