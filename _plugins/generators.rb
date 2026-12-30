@@ -182,7 +182,15 @@ module BlogGenerators
         page.data["title"] = label
         page.data["description"] = "Everything Seán Reiser published on #{label}."
         page.data["day_label"] = label
-        page.data["day_posts"] = days[[year, month, day]].sort_by(&:date)
+        day_posts = days[[year, month, day]].sort_by(&:date)
+        # Pinned post rides the most recent day page only (Dec 30, 2026),
+        # below the date, and leaves that day's list so it never doubles.
+        if i == sorted_days.length - 1
+          pinned = BlogGenerators.active_pinned(site)
+          page.data["pinned_posts"] = pinned
+          day_posts = day_posts - pinned
+        end
+        page.data["day_posts"] = day_posts
         entry = notes[date.strftime("%Y-%m-%d")] || {}
         page.data["day_subhead"] = entry["subhead"]
         page.data["day_note"] = entry["note"]

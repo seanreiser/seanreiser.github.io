@@ -4,7 +4,7 @@ layout: default
         <h1 class="day-title">{{ page.day_label }}</h1>
 {% if page.day_subhead %}        <p class="day-subhead">{{ page.day_subhead }}</p>
 {% endif %}{% if page.day_note %}        <div class="article-body day-note">{{ page.day_note | markdownify }}</div>
-{% endif %}{% for post in page.day_posts %}{% include listing_entry.html post=post hide_date=true %}{% endfor %}
+{% endif %}{% for post in page.pinned_posts %}{% include listing_entry.html post=post pinned=true %}{% endfor %}{% for post in page.day_posts %}{% include listing_entry.html post=post hide_date=true %}{% endfor %}
         <nav class="day-nav" aria-label="Day navigation">
           <span class="day-nav-prev">{% if page.day_prev_url %}<a href="{{ page.day_prev_url }}" aria-label="Previous day, {{ page.day_prev_label }}"><span class="day-nav-word"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous</span><span class="day-nav-date">{{ page.day_prev_short }}</span></a>{% endif %}</span>
           <span class="day-nav-all"><a href="/blog.html">Latest posts</a></span>
