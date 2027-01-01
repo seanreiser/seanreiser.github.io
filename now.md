@@ -9,7 +9,7 @@ share_title: Now
 
 <img class="page-photo" src="/sean-reiser.jpg" alt="Seán Reiser, bald with a gray-white beard, wearing brown-tinted glasses and a blue and white striped shirt, in front of a brick wall.">
 
-Updated December 28, 2026, from Flushing, New York. This page says what I am focused on right now. If we have not talked in a year, this is the short version.
+Updated January 1, 2027, from Flushing, New York. This page says what I am focused on right now. If we have not talked in a year, this is the short version.
 
 A retinal detachment took my sight a couple of years ago, and most of my time since then has gone to learning how to live without it. Vision rehabilitation therapy and daily living skills take up more of most weeks than anything on a screen: the kitchen, the laundry, the ordinary machinery of a day, relearned without sight. It is slower than I want it to be and more useful than I expected. Alongside that is orientation and mobility training, cane work and street crossings and routes I used to walk without thinking, and I am learning to drive a screen reader, on my phone and on my desktop, instead of just getting by on one. I am also trying to learn Braille.
 
@@ -29,4 +29,4 @@ For listening, my current podcast rotation:
 - [This Week in Tech](https://pod.link/73329404)
 - [We Get To Do This](https://pod.link/1837497754)
 
-For reading, I am working through [The Righteous Mind](https://righteousmind.com) by Jonathan Haidt.
+For reading, I am working through [Beaming Up and Getting Off: Life Before and Beyond Star Trek](https://www.jacobsbrownmediagroup.com/beaming-up-and-getting-off---life-before-and-beyond-star-trek.html) by Walter Koenig.
